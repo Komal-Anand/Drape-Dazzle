@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Western Apparel &amp; Clothes Collection — Drape &amp; Dazzle Luxury</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="images/drape_dazzle_images/logo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <div class="top-utility-bar">
+    <div class="utility-left">
+      <span><i class="fas fa-circle" style="color: #4caf50; font-size: 0.6rem; margin-right: 0.3rem;"></i> 24/7 Personal Stylists Online</span>
+      <span class="utility-divider">|</span>
+      <span><i class="fas fa-store" style="color:var(--accent);"></i> Flagship Boutiques</span>
+    </div>
+    <div class="utility-right">
+      <div class="currency-selector-box">
+        <i class="fas fa-globe"></i>
+        <select id="currency-select" onchange="changeCurrency(this.value)">
+          <option value="INR">₹ INR (India)</option>
+          <option value="USD">$ USD (US Dollar)</option>
+          <option value="EUR">€ EUR (Euro)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    ✨ Free Express Shipping on orders over ₹1,999 | Use Code: <strong>DAZZLE10</strong> for 10% Off ✨
+  </div>
+
+  <!-- Glassmorphic Header -->
+  <header>
+    <div class="header-left">
+      <a href="index.html" style="display:flex; align-items:center; gap:1.2rem; text-decoration:none; color:inherit;">
+        <img src="luxury_images/logo.png" alt="Drape &amp; Dazzle Luxury Logo" class="site-logo">
+        <div class="header-title-group">
+          <h1>Drape &amp; Dazzle</h1>
+        </div>
+      </a>
+    </div>
+
+    <!-- Live Search & Sort Controls -->
+    <div class="header-center">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="search-input" placeholder="Search dresses, tops, jackets..." onkeyup="renderCategoryGrid('clothes')">
+      </div>
+
+      <div class="sort-box">
+        <i class="fas fa-sort-amount-down"></i>
+        <select id="sort-select" onchange="renderCategoryGrid('clothes')">
+          <option value="default">Sort By: Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="name-az">Name: A to Z</option>
+          <option value="top-rated">Top Rated</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="clothes.html" class="active-nav-link">Clothes</a>
+        <a href="ethnic.html">Ethnic Wear</a>
+        <a href="handbags.html">Handbags</a>
+        <a href="beauty.html">Beauty</a>
+        <a href="shoes.html">Shoes</a>
+        <a href="accessories.html">Accessories</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- My Orders Action Button -->
+        <button class="header-action-btn" id="orders-btn" title="Track My Orders" onclick="toggleOrdersModal(true)">
+          <i class="fas fa-box" style="color: var(--maroon);"></i>
+          <span>My Orders</span>
+          <span class="badge" id="orders-badge">0</span>
+        </button>
+
+        <button class="header-action-btn" id="wishlist-btn" title="View Wishlist" onclick="toggleWishlistModal(true)">
+          <i class="fas fa-heart" style="color: #e63946;"></i>
+          <span>Wishlist</span>
+          <span class="badge" id="wishlist-badge">0</span>
+        </button>
+
+        <a href="cart.html" class="header-action-btn cart-pill" style="text-decoration:none;" id="cart-btn" title="View Shopping Cart">
+          <i class="fas fa-shopping-bag" style="color: var(--accent);"></i>
+          <span>View Cart</span>
+          <span class="badge" id="cart-badge">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Category Hero Section -->
+  <section class="category-hero">
+    <div class="category-hero-content">
+      <div class="category-breadcrumb">
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <i class="fas fa-chevron-right" style="font-size:0.7rem;"></i>
+        <span>Categories</span>
+        <i class="fas fa-chevron-right" style="font-size:0.7rem;"></i>
+        <span style="color:var(--white);">Western Apparel & Clothes</span>
+      </div>
+
+      <div class="category-title-wrapper">
+        <div>
+          <h2 class="category-main-title">Western Apparel Collection</h2>
+          <p class="category-subtitle">Explore 12 runway-inspired silk tops, tailored blazer suits, leather jackets, cashmere knits & evening gowns.</p>
+        </div>
+        <div class="category-count-badge" id="category-item-count">
+          <i class="fas fa-layer-group"></i> 12 Items Found
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Category Page Layout -->
+  <main class="category-page-container">
+    <div class="category-layout">
+      
+      <!-- Filter Sidebar -->
+      <aside class="category-filter-sidebar">
+        <div class="filter-group-header">
+          <span><i class="fas fa-sliders-h" style="color:var(--maroon); margin-right:0.4rem;"></i> Refine Search</span>
+          <button class="reset-filters-btn" style="width:auto; padding:0.3rem 0.7rem; font-size:0.75rem;" onclick="resetCategoryFilters('clothes')">Reset</button>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-section-title">Price Range</div>
+          <ul class="filter-options-list">
+            <li>
+              <label class="filter-option-item">
+                <input type="radio" name="price-filter" value="all" checked onchange="renderCategoryGrid('clothes')">
+                <span>All Prices</span>
+              </label>
+            </li>
+            <li>
+              <label class="filter-option-item">
+                <input type="radio" name="price-filter" value="under1000" onchange="renderCategoryGrid('clothes')">
+                <span>Under ₹1,000</span>
+              </label>
+            </li>
+            <li>
+              <label class="filter-option-item">
+                <input type="radio" name="price-filter" value="1000to2000" onchange="renderCategoryGrid('clothes')">
+                <span>₹1,000 - ₹2,000</span>
+              </label>
+            </li>
+            <li>
+              <label class="filter-option-item">
+                <input type="radio" name="price-filter" value="over2000" onchange="renderCategoryGrid('clothes')">
+                <span>Over ₹2,000</span>
+              </label>
+            </li>
+          </ul>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-section-title">Customer Rating</div>
+          <ul class="filter-options-list">
+            <li>
+              <label class="filter-option-item">
+                <input type="radio" name="rating-filter" value="all" checked onchange="renderCategoryGrid('clothes')">
+                <span>All Ratings</span>
+              </label>
+            </li>
+            <li>
+              <label class="filter-option-item">
+                <input type="radio" name="rating-filter" value="4.8" onchange="renderCategoryGrid('clothes')">
+                <span>4.8 & Above ⭐</span>
+              </label>
+            </li>
+            <li>
+              <label class="filter-option-item">
+                <input type="radio" name="rating-filter" value="4.9" onchange="renderCategoryGrid('clothes')">
+                <span>4.9 & Above ⭐</span>
+              </label>
+            </li>
+          </ul>
+        </div>
+
+        <div class="filter-section" style="margin-bottom:0;">
+          <div class="filter-section-title">Guarantees</div>
+          <ul class="filter-options-list" style="font-size:0.85rem; color:var(--text-muted);">
+            <li><i class="fas fa-check-circle" style="color:#4caf50;"></i> 100% Authentic Fabric</li>
+            <li><i class="fas fa-check-circle" style="color:#4caf50;"></i> 7-Day Easy Returns</li>
+            <li><i class="fas fa-check-circle" style="color:#4caf50;"></i> Express Shipping</li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Products Grid -->
+      <section>
+        <div class="category-grid-header">
+          <div class="category-grid-title">Showing <span>12 Couture Pieces</span></div>
+          <div style="font-size:0.85rem; color:var(--text-muted);"><i class="fas fa-sparkles" style="color:var(--accent);"></i> Curated High Fashion Collection 2026</div>
+        </div>
+
+        <div class="category-grid-container" id="category-products-grid" data-category="clothes">
+          <!-- Dynamically Rendered by script.js -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Modals & Drawers -->
+  <!-- Cart Drawer Overlay -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay" onclick="handleOverlayClick(event, 'cart-drawer-overlay')">
+    <div class="cart-drawer">
+      <div class="cart-drawer-header">
+        <h3><i class="fas fa-shopping-bag" style="color: var(--accent); margin-right: 0.5rem;"></i> Your Shopping Bag</h3>
+        <button class="close-drawer-btn" onclick="toggleCartDrawer(false)"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="cart-drawer-body" id="cart-drawer-body"></div>
+      <div class="cart-drawer-footer">
+        <div class="promo-box">
+          <input type="text" id="promo-input" placeholder="Promo Code (e.g. DAZZLE10)">
+          <button onclick="applyPromoCode()">Apply</button>
+        </div>
+        <div class="cart-subtotal-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal-price" style="color: var(--maroon);">₹0</span>
+        </div>
+        <a href="cart.html" style="display:block; text-align:center; padding:0.65rem; background:rgba(112,18,34,0.08); border:1px solid var(--maroon); border-radius:12px; color:var(--maroon); text-decoration:none; font-weight:700; font-size:0.9rem; margin-bottom:0.6rem;">
+          <i class="fas fa-shopping-bag"></i> View Full Cart Page
+        </a>
+        <button class="checkout-btn" onclick="triggerCheckout()">Proceed to Checkout <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div class="wishlist-modal-overlay" id="wishlist-modal-overlay" onclick="handleOverlayClick(event, 'wishlist-modal-overlay')">
+    <div class="wishlist-modal">
+      <div class="wishlist-header">
+        <h3><i class="fas fa-heart" style="color: #e63946; margin-right: 0.5rem;"></i> Saved Wishlist Items</h3>
+        <button class="close-drawer-btn" onclick="toggleWishlistModal(false)"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="wishlist-body" id="wishlist-body"></div>
+    </div>
+  </div>
+
+  <!-- Quick View Modal -->
+  <div class="quickview-modal-overlay" id="quickview-modal-overlay" onclick="handleOverlayClick(event, 'quickview-modal-overlay')">
+    <div class="quickview-modal">
+      <button class="quickview-close-btn" onclick="closeQuickView()"><i class="fas fa-times"></i></button>
+      <div class="quickview-img-side">
+        <img id="qv-img" src="" alt="Product Image">
+      </div>
+      <div class="quickview-details-side">
+        <span class="badge" style="background:var(--accent); color:#000; font-weight:700; margin-bottom:0.5rem; display:inline-block;">Luxury Choice</span>
+        <h2 id="qv-title" style="font-family:var(--font-serif); font-size:1.8rem; margin-bottom:0.4rem;">Product Name</h2>
+        <div id="qv-price" style="font-size:1.4rem; font-weight:700; color:var(--maroon); margin-bottom:1rem;">₹0</div>
+        <p id="qv-desc" style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1.5rem; line-height:1.6;">Product Description</p>
+        <div style="margin-bottom:1.5rem;">
+          <label style="font-size:0.85rem; font-weight:700; display:block; margin-bottom:0.5rem;">Select Size:</label>
+          <div style="display:flex; gap:0.5rem;">
+            <button class="size-btn active">S</button>
+            <button class="size-btn">M</button>
+            <button class="size-btn">L</button>
+            <button class="size-btn">XL</button>
+            <button style="background:none; border:none; color:var(--maroon); text-decoration:underline; font-size:0.8rem; cursor:pointer; margin-left:auto;" onclick="toggleSizeGuideModal(true)">Size Chart</button>
+          </div>
+        </div>
+        <button id="qv-add-btn" class="cta-primary" style="width:100%; border-radius:14px;"><i class="fas fa-shopping-bag"></i> Add To Shopping Bag</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="checkout-modal-overlay" id="checkout-modal-overlay" onclick="handleOverlayClick(event, 'checkout-modal-overlay')">
+    <div class="checkout-modal">
+      <div class="checkout-header">
+        <h3><i class="fas fa-lock" style="color:var(--accent); margin-right:0.5rem;"></i> Express Checkout</h3>
+        <button class="close-drawer-btn" onclick="toggleCheckoutModal(false)"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="checkout-body">
+        <form onsubmit="handlePlaceOrder(event)">
+          <div class="checkout-grid">
+            <div>
+              <h4 class="checkout-section-title"><i class="fas fa-user-shield"></i> Delivery Details</h4>
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="cust-name" placeholder="Komal Anand" required>
+              </div>
+              <div class="form-group">
+                <label>Shipping Address</label>
+                <input type="text" id="cust-address" placeholder="House / Flat No., Street, Area" required>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>City</label>
+                  <input type="text" id="cust-city" placeholder="New Delhi" required>
+                </div>
+                <div class="form-group">
+                  <label>PIN Code</label>
+                  <input type="text" id="cust-pin" placeholder="110001" required>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h4 class="checkout-section-title"><i class="fas fa-credit-card"></i> Payment Method</h4>
+              <div class="payment-methods-list">
+                <label class="payment-option active">
+                  <input type="radio" name="payment" value="UPI" checked onclick="selectPayment(this)">
+                  <i class="fab fa-google-pay" style="font-size:1.5rem; color:#4285F4;"></i>
+                  <span>UPI / GPay / PhonePe</span>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="Card" onclick="selectPayment(this)">
+                  <i class="far fa-credit-card" style="font-size:1.3rem; color:var(--maroon);"></i>
+                  <span>Credit / Debit Card</span>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="COD" onclick="selectPayment(this)">
+                  <i class="fas fa-money-bill-wave" style="font-size:1.3rem; color:#2e7d32;"></i>
+                  <span>Cash on Delivery (COD)</span>
+                </label>
+              </div>
+
+              <div class="checkout-summary-box">
+                <h4 class="checkout-section-title" style="margin-bottom:0.8rem;"><i class="fas fa-receipt"></i> Order Summary</h4>
+                <div class="summary-line">
+                  <span>Items Total</span>
+                  <span id="co-subtotal">₹0</span>
+                </div>
+                <div class="summary-line">
+                  <span>Shipping Fee</span>
+                  <span style="color:#2e7d32; font-weight:700;">FREE</span>
+                </div>
+                <div class="summary-line" id="co-discount-row" style="display:none; color:var(--maroon);">
+                  <span>Promo Discount</span>
+                  <span id="co-discount-val">-₹0</span>
+                </div>
+                <div class="summary-line total-line">
+                  <span>Total Amount</span>
+                  <span id="co-total">₹0</span>
+                </div>
+              </div>
+
+              <button type="submit" class="checkout-btn" style="margin-top:1rem;">Place Order Now</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Success Receipt Modal -->
+  <div class="success-modal-overlay" id="success-modal-overlay">
+    <div class="success-modal">
+      <div class="success-icon-box">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <h2>Order Placed Successfully!</h2>
+      <p style="color:var(--text-muted); margin-bottom:1rem;">Thank you for shopping with Drape &amp; Dazzle Fashion House!</p>
+      
+      <div class="order-receipt-card">
+        <div class="receipt-row">
+          <span>Order ID:</span>
+          <strong id="receipt-order-id">#DU-84920</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Delivery Expected:</span>
+          <strong style="color:#2e7d32;">Within 2-3 Business Days</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Payment Status:</span>
+          <strong id="receipt-payment-status">Confirmed (UPI)</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Amount Paid:</span>
+          <strong id="receipt-amount">₹0</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Deliver To:</span>
+          <strong id="receipt-address">Customer Address</strong>
+        </div>
+      </div>
+
+      <button class="cta-primary" style="width:100%; border-radius:30px; margin-top:1.5rem;" onclick="closeSuccessModal()">Continue Shopping</button>
+    </div>
+  </div>
+
+  <!-- Interactive Size Guide Modal -->
+  <div class="sizeguide-modal-overlay" id="sizeguide-modal-overlay" onclick="handleOverlayClick(event, 'sizeguide-modal-overlay')">
+    <div class="sizeguide-modal">
+      <div class="sizeguide-header">
+        <h3><i class="fas fa-ruler-combined" style="color: var(--accent); margin-right: 0.5rem;"></i> Size & Measurements Guide</h3>
+        <button class="close-drawer-btn" onclick="toggleSizeGuideModal(false)"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="sizeguide-body">
+        <h4 style="color:var(--primary); font-size:1.1rem; margin-bottom:1rem;"><i class="fas fa-tshirt" style="color:var(--maroon);"></i> Apparel Size Chart</h4>
+        <table class="size-table">
+          <thead>
+            <tr>
+              <th>Size</th>
+              <th>Bust (in / cm)</th>
+              <th>Waist (in / cm)</th>
+              <th>Hips (in / cm)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>S</strong></td><td>34" (86 cm)</td><td>28" (71 cm)</td><td>37" (94 cm)</td></tr>
+            <tr><td><strong>M</strong></td><td>36" (91 cm)</td><td>30" (76 cm)</td><td>39" (99 cm)</td></tr>
+            <tr><td><strong>L</strong></td><td>38" (96 cm)</td><td>32" (81 cm)</td><td>41" (104 cm)</td></tr>
+            <tr><td><strong>XL</strong></td><td>40" (101 cm)</td><td>34" (86 cm)</td><td>43" (109 cm)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Orders & Real-Time Tracking Modal Overlay -->
+  <div class="orders-modal-overlay" id="orders-modal-overlay" onclick="handleOverlayClick(event, 'orders-modal-overlay')" style="position:fixed; inset:0; background:rgba(0,0,0,0.7); backdrop-filter:blur(6px); z-index:999; display:none; align-items:center; justify-content:center;">
+    <div class="orders-modal" style="background:var(--white); width:92%; max-width:720px; max-height:85vh; border-radius:20px; padding:2rem; overflow-y:auto; position:relative; box-shadow:0 20px 50px rgba(0,0,0,0.3);">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; border-bottom:1px solid var(--border-light); padding-bottom:1rem;">
+        <h3 style="font-family:var(--font-serif); font-size:1.6rem; color:var(--primary); margin:0;"><i class="fas fa-box" style="color:var(--maroon); margin-right:0.5rem;"></i> My Orders &amp; Live Tracking</h3>
+        <button class="close-drawer-btn" onclick="toggleOrdersModal(false)"><i class="fas fa-times"></i></button>
+      </div>
+      <div id="orders-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Processing Payment Overlay -->
+  <div class="processing-overlay" id="processing-overlay">
+    <div class="processing-card">
+      <div class="spinner-circle"></div>
+      <h3 style="font-family:var(--font-serif); font-size:1.4rem; color:var(--primary); margin-bottom:0.5rem;"><i class="fas fa-lock" style="color:var(--maroon);"></i> Securing Payment...</h3>
+      <p id="spinner-status-msg" style="font-size:0.88rem; color:var(--text-muted);">Encrypting 256-Bit Payment Credentials...</p>
+    </div>
+  </div>
+
+  <!-- Toast Feedback Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="products-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

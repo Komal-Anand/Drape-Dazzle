@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drape &amp; Dazzle — Luxury Women's Fashion &amp; Accessories</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="images/drape_dazzle_images/logo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N78CHEE8KP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-N78CHEE8KP');
+  </script>
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <div class="top-utility-bar">
+    <div class="utility-left">
+      <span><i class="fas fa-circle" style="color: #4caf50; font-size: 0.6rem; margin-right: 0.3rem;"></i> 24/7 Personal Stylists Online</span>
+      <span class="utility-divider">|</span>
+      <span><i class="fas fa-store" style="color:var(--accent);"></i> Flagship Boutiques</span>
+    </div>
+    <div class="utility-right">
+      <div class="currency-selector-box">
+        <i class="fas fa-globe"></i>
+        <select id="currency-select" onchange="changeCurrency(this.value)">
+          <option value="INR">₹ INR (India)</option>
+          <option value="USD">$ USD (US Dollar)</option>
+          <option value="EUR">€ EUR (Euro)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    ✨ Free Express Shipping on orders over ₹1,999 | Use Code: <strong>DAZZLE10</strong> for 10% Off ✨
+  </div>
+
+  <!-- Glassmorphic Header -->
+  <header>
+    <div class="header-left">
+      <img src="luxury_images/logo.png" alt="Drape &amp; Dazzle Luxury Logo" class="site-logo">
+      <div class="header-title-group">
+        <h1>Drape &amp; Dazzle</h1>
+      </div>
+    </div>
+
+    <!-- Live Search & Sort Controls -->
+    <div class="header-center">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="search-input" placeholder="Search dresses, sarees, bags..." onkeyup="filterProducts()">
+      </div>
+
+      <div class="sort-box">
+        <i class="fas fa-sort-amount-down"></i>
+        <select id="sort-select" onchange="sortAllProducts()">
+          <option value="default">Sort By: Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="name-az">Name: A to Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <nav>
+        <a href="#style-lab-section" style="color:var(--accent); font-weight:700;">✨ Style Lab</a>
+        <a href="clothes.html">Clothes</a>
+        <a href="ethnic.html">Ethnic Wear</a>
+        <a href="handbags.html">Handbags</a>
+        <a href="beauty.html">Beauty</a>
+        <a href="shoes.html">Shoes</a>
+        <a href="accessories.html">Accessories</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- My Orders Action Button -->
+        <button class="header-action-btn" id="orders-btn" title="Track My Orders" onclick="toggleOrdersModal(true)">
+          <i class="fas fa-box" style="color: var(--maroon);"></i>
+          <span>My Orders</span>
+          <span class="badge" id="orders-badge">0</span>
+        </button>
+
+        <!-- Wishlist Action Button -->
+        <button class="header-action-btn" id="wishlist-btn" title="View Wishlist" onclick="toggleWishlistModal(true)">
+          <i class="fas fa-heart" style="color: #e63946;"></i>
+          <span>Wishlist</span>
+          <span class="badge" id="wishlist-badge">0</span>
+        </button>
+
+        <!-- View Cart Action Button -->
+        <a href="cart.html" class="header-action-btn cart-pill" style="text-decoration:none;" id="cart-btn" title="View Shopping Cart">
+          <i class="fas fa-shopping-bag" style="color: var(--accent);"></i>
+          <span>View Cart</span>
+          <span class="badge" id="cart-badge">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <video id="hero-video" class="hero-bg-video" src="videos/vid3.mp4" autoplay loop muted playsinline></video>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <!-- Floating Trust Ticker Badges -->
+      <div class="hero-trust-ticker">
+        <div class="ticker-badge"><i class="fas fa-fire" style="color:#ff9800;"></i> 140+ Orders Today</div>
+        <div class="ticker-badge"><i class="fas fa-bolt" style="color:#ffc107;"></i> 48-Hour Delivery</div>
+        <div class="ticker-badge"><i class="fas fa-star" style="color:#ffc107;"></i> 4.9/5 Star Rating</div>
+      </div>
+
+      <div class="hero-subtitle">High Fashion Collection 2026</div>
+      <h2>Elegance Redefined For Every Woman</h2>
+      <p>Discover handpicked luxury apparel, ethnic couture, designer handbags, beauty essentials, and statement footwear.</p>
+      <div class="hero-actions">
+        <button class="cta-primary" onclick="window.location.href='clothes.html'">Explore Full Catalog</button>
+        <button class="video-toggle-btn" id="hero-sound-btn" onclick="toggleHeroSound()">
+          <i class="fas fa-volume-mute"></i> Sound On
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Pills Bar -->
+  <div class="hero-nav-btns-wrapper">
+    <div class="hero-nav-btns">
+      <a href="clothes.html" class="hero-nav-btn" style="text-decoration:none;">
+        <i class="fas fa-tshirt"></i> Western Apparel
+      </a>
+      <a href="ethnic.html" class="hero-nav-btn" style="text-decoration:none;">
+        <i class="fas fa-crown"></i> Ethnic Couture
+      </a>
+      <a href="handbags.html" class="hero-nav-btn" style="text-decoration:none;">
+        <i class="fas fa-briefcase"></i> Luxury Handbags
+      </a>
+      <a href="beauty.html" class="hero-nav-btn" style="text-decoration:none;">
+        <i class="fas fa-sparkles"></i> Beauty & Fragrances
+      </a>
+      <a href="accessories.html" class="hero-nav-btn" style="text-decoration:none;">
+        <i class="fas fa-gem"></i> Fine Jewelry
+      </a>
+      <a href="shoes.html" class="hero-nav-btn" style="text-decoration:none;">
+        <i class="fas fa-shoe-prints"></i> Footwear
+      </a>
+    </div>
+  </div>
+
+  <!-- AI Style Lab / Outfit Builder -->
+  <section id="style-lab-section" class="style-lab-container">
+    <div class="style-lab-header">
+      <div class="lab-badge"><i class="fas fa-wand-magic-sparkles"></i> AI Outfit Generator</div>
+      <h2>Drape &amp; Dazzle Style Lab</h2>
+      <p>Select an occasion below to generate a head-to-toe curated luxury look with 1-click checkout.</p>
+    </div>
+
+    <!-- Occasion Selector Pills -->
+    <div class="vibe-pills-row">
+      <button class="vibe-pill active" id="vibe-wedding" onclick="selectVibe('wedding')">👑 Royal Wedding</button>
+      <button class="vibe-pill" id="vibe-party" onclick="selectVibe('party')">🍸 Party Night Glam</button>
+      <button class="vibe-pill" id="vibe-office" onclick="selectVibe('office')">💼 Modern Office Chic</button>
+      <button class="vibe-pill" id="vibe-streetwear" onclick="selectVibe('streetwear')">🌆 Urban Streetwear</button>
+    </div>
+
+    <!-- Ensemble Showcase Card -->
+    <div class="ensemble-card" id="ensemble-card">
+      <!-- Dynamic JS content -->
+    </div>
+  </section>
+
+  <!-- 1. Clothes Section -->
+  <section id="clothes-section" class="category-full">
+    <div class="category-header-banner">
+      <video id="clothes-video" class="category-full-video" src="videos/vid2.mp4" loop autoplay muted playsinline poster="https://img.icons8.com/color/96/000000/dress-front-view.png"></video>
+      <div class="category-banner-overlay">
+        <h3 class="category-full-title">Western Clothes & Apparel</h3>
+        <p class="category-subtitle">Trendsetting Tops, Dresses & Jackets</p>
+      </div>
+      <button class="video-control-pill" onclick="toggleVideoPlayback('clothes-video', this)">
+        <i class="fas fa-pause"></i> Pause Video
+      </button>
+    </div>
+
+    <div class="item-slider" id="clothes-slider">
+      <button class="slider-arrow left" onclick="slideItems('clothes', -1)"><i class="fas fa-chevron-left"></i></button>
+      <div class="slider-items">
+        <div class="slider-item" data-index="0" data-id="c1" data-name="Balloon Shirt" data-price="799" data-img="images/pic1.jpg">
+          <span class="card-badge">Best Seller</span>
+          <button class="wishlist-heart-btn" onclick="toggleWishlist('c1', 'Balloon Shirt', 799, 'images/pic1.jpg', this)"><i class="far fa-heart"></i></button>
+          <div class="product-img-wrapper">
+            <img src="images/pic1.jpg" alt="Balloon Shirt">
+            <button class="quick-view-overlay-btn" onclick="openQuickView('Balloon Shirt', 799, 'images/pic1.jpg', 'Elegant lightweight balloon sleeve shirt crafted from premium silk blend.')">Quick View</button>
+          </div>
+          <div class="item-name">Balloon Shirt</div>
+          <div class="item-price">₹799</div>
+          <button class="add-cart-card-btn" onclick="addToCart('c1', 'Balloon Shirt', 799, 'images/pic1.jpg')"><i class="fas fa-plus"></i> Add to Cart</button>
+        </div>
+
+        <div class="slider-item" data-index="1" data-id="c2" data-name="Denim Shirt" data-price="599" data-img="images/pic2.jpg">
+          <span class="card-badge">New</span>
+          <button class="wishlist-heart-btn" onclick="toggleWishlist('c2', 'Denim Shirt', 599, 'images/pic2.jpg', this)"><i class="far fa-heart"></i></button>
+          <div class="product-img-wrapper">
+            <img src="images/pic2.jpg" alt="Denim Shirt">
+            <button class="quick-view-overlay-btn" onclick="openQuickView('Denim Shirt', 599, 'images/pic2.jpg', 'Classic washed denim shirt with vintage copper button finishes.')">Quick View</button>
+          </div>
+          <div class="item-name">Denim Shirt</div>
+          <div class="item-price">₹599</div>
+          <button class="add-cart-card-btn" onclick="addToCart('c2', 'Denim Shirt', 599, 'images/pic2.jpg')"><i class="fas fa-plus"></i> Add to Cart</button>
+        </div>
+
+        <div class="slider-item" data-index="2" data-id="c3" data-name="Baggy Mid-Waist Pants" data-price="999" data-img="images/pic3.jpg">
+          <button class="wishlist-heart-btn" onclick="toggleWishlist('c3', 'Baggy Mid-Waist Pants', 999, 'images/pic3.jpg', this)"><i class="far fa-heart"></i></button>
+          <div class="product-img-wrapper">
+            <img src="images/pic3.jpg" alt="Baggy Mid-Waist">
+            <button class="quick-view-overlay-btn" onclick="openQuickView('Baggy Mid-Waist Pants', 999, 'images/pic3.jpg', 'Relaxed street-style baggy trousers with expandable waist fit.')">Quick View</button>
+          </div>
+          <div class="item-name">Baggy Mid-Waist</div>
+          <div class="item-price">₹999</div>
+          <button class="add-cart-card-btn" onclick="addToCart('c3', 'Baggy Mid-Waist Pants', 999, 'images/pic3.jpg')"><i class="fas fa-plus"></i> Add to Cart</button>
+        </div>
+
+        <div class="slider-item" data-index="3" data-id="c4" data-name="Leather Bomber Jacket" data-price="1299" data-img="images/pic4.jpg">
+          <span class="card-badge">Trending</span>
+          <button class="wishlist-heart-btn" onclick="toggleWishlist('c4', 'Leather Bomber Jacket', 1299, 'images/pic4.jpg', this)"><i class="far fa-heart"></i></button>
+          <div class="product-img-wrapper">
+            <img src="images/pic4.jpg" alt="Leather Bomber Jacket">
+            <button class="quick-view-overlay-btn" onclick="openQuickView('Leather Bomber Jacket', 1299, 'images/pic4.jpg', 'High-grade faux leather jacket with ribbed hem and metallic zipper detailing.')">Quick View</button>
+          </div>
+          <div class="item-name">Leather Bomber Jacket</div>
+          <div class="item-price">₹1,299</div>
+          <button class="add-cart-card-btn" onclick="addToCart('c4', 'Leather Bomber Jacket', 1299, 'images/pic4.jpg')"><i class="fas fa-plus"></i> Add to Cart</button>
+        </div>
+
+        <div class="slider-item" data-index="4" data-id="c5" data-name="Floral Dress" data-price="1499" data-img="images/pic5.jpg">
+          <button class="wishlist-heart-btn" onclick="toggleWishlist('c5', 'Floral Dress', 1499, 'images/pic5.jpg', this)"><i class="far fa-heart"></i></button>
+          <div class="product-img-wrapper">
+            <img src="images/pic5.jpg" alt="Floral Dress">
+            <button class="quick-view-overlay-btn" onclick="openQuickView('Floral Dress', 1499, 'images/pic5.jpg', 'Chic floral print summer midi dress with sweetheart neckline.')">Quick View</button>
+          </div>
+          <div class="item-name">Floral Dress</div>
+          <div class="item-price">₹1,499</div>
+          <button class="add-cart-card-btn" onclick="addToCart('c5', 'Floral Dress', 1499, 'images/pic5.jpg')"><i class="fas fa-plus"></i> Add to Cart</button>
+        </div>
+      </div>
+      <button class="slider-arrow right" onclick="slideItems('clothes', 1)"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </section>
+
+  <!-- 2. Ethnic & Fusion Wear Section -->
+  <section id="ethnic-section" class="category-full">
+    <div class="category-header-banner">
+      <video id="ethnic-video" class="category-full-video" src="videos/vid3.mp4" loop autoplay muted playsinline></video>
+      <div class="category-banner-overlay">
+        <h3 class="category-full-title">Ethnic & Festive Couture</h3>
+        <p class="category-subtitle">Graceful Sarees, Anarkalis & Fusion Wear</p>
+      </div>
+      <button class="video-control-pill" onclick="toggleVideoPlayback('ethnic-video', this)">
+        <i class="fas fa-pause"></i> Pause Video
+      </button>
+    </div>
+
+    <div class="item-slider" id="ethnic-slider">
+      <button class="slider-arrow left" onclick="slideItems('ethnic', -1)"><i class="fas fa-chevron-left"></i></button>
+      <div class="slider-items">
+        <div class="slider-item" data-index="0" data-id="e1" data-name="Velvet Anarkali Suit Set" data-price="2499" data-img="images/ethnic1.png">
+          <span class="card-badge">Royal Collection</span>
+          <button class="wishlist-heart-btn" onclick="toggleWishlist('e1', 'Velvet Anarkali Suit Set', 2499, 'images/ethnic1.png', this)"><i class="far fa-heart"></i></button>
+          <div class="product-img-wrapper">
+            <img src="images/ethnic1.png" alt="Velvet Anarkali Suit">
+            <button class="quick-view-overlay-btn" onclick="openQuickView('Velvet Anarkali Suit Set', 2499, 'images/ethnic1.png', 'Royal burgundy velvet Anarkali suit intricately embroidered with gold zardozi work.')">Quick View</button>
+          </div>
+          <div class="item-name">Velvet Anarkali Suit</div>
+          <div class="item-price">₹2,499</div>
+          <button class="add-cart-card-btn" onclick="addToCart('e1', 'Velvet Anarkali Suit Set', 2499, 'images/ethnic1.png')"><i class="fas fa-plus"></i> Add to Cart</button>
+        </div>
+
+        <div class="slider-item" data-index="1" data-id="e2" data-name="Georgette Sequined Saree" data-price="2999" data-img="images/pic5.jpg">
+          <span class="card-badge">Festive</span>
+          <button class="wishlist-heart-btn" onclick="toggleWishlist('e2', 'Georgette Sequined Saree', 2999, 'images/pic5.jpg', this)"><i class="far fa-heart"></i></button>
+          <div class="product-img-wrapper">
+            <img src="images/pic5.jpg" alt="Sequined Saree">
+            <button class="quick-view-overlay-btn" onclick="openQuickView('Georgette Sequined Saree', 2999, 'images/pic5.jpg', 'Shimmering georgette saree accompanied by a unstitched designer blouse piece.')">Quick View</button>
+          </div>
+          <div class="item-name">Sequined Saree</div>
+          <div class="item-price">₹2,999</div>
+          <button class="add-cart-card-btn" onclick="addToCart('e2', 'Georgette Sequined Saree', 2999, 'images/pic5.jpg')"><i class="fas fa-plus"></i> Add to Cart</button>
+        </div>
+
+        <div class="slider-item" data-index="2" data-id="e3" data-name="Silk Kurti & Palazzo Set" data-price="1899" data-img="images/pic1.jpg">
+          <button class="wishlist-heart-btn" onclick="toggleWishlist('e3', 'Silk Kurti & Palazzo Set', 1899, 'images/pic1.jpg', this)"><i class="far fa-heart"></i></button>
+          <div class="product-img-wrapper">
+            <img src="images/pic1.jpg" alt="Kurti Palazzo">
+            <button class="quick-view-overlay-btn" onclick="openQuickView('Silk Kurti & Palazzo Set', 1899, 'images/pic1.jpg', 'Chic silk blend straight kurti with embroidered neckline and wide palazzo.')">Quick View</button>
+          </div>
+          <div class="item-name">Silk Kurti & Palazzo</div>
+          <div class="item-price">₹1,899</div>
+          <button class="add-cart-card-btn" onclick="addToCart('e3', 'Silk Kurti & Palazzo Set', 1899, 'images/pic1.jpg')"><i class="fas fa-plus"></i> Add to Cart</button>
+        </div>
+
+        <div class="slider-item" data-index="3" data-id="e4" data-name="Embroidered Velvet Dupatta" data-price="1299" data-img="images/pic4.jpg">
+          <button class="wishlist-heart-btn" onclick="toggleWishlist('e4', 'Embroidered Velvet Dupatta', 1299, 'images/pic4.jpg', this)"><i class="far fa-heart"></i></button>
+          <div class="product-img-wrapper">
+            <img src="images/pic4.jpg" alt="Velvet Dupatta">
+            <button class="quick-view-overlay-btn" onclick="openQuickView('Embroidered Velvet Dupatta', 1299, 'images/pic4.jpg', 'Heavy bridal velvet dupatta with gold lace borders.')">Quick View</button>
+          </div>
+          <div class="item-name">Velvet Dupatta</div>
+          <div class="item-price">₹1,299</div>
+          <button class="add-cart-card-btn" onclick="addToCart('e4', 'Embroidered Velvet Dupatta', 1299, 'images/pic4.jpg')"><i class="fas fa-plus"></i> Add to Cart</button>
+        </div>
+      </div>
+      <button class="slider-arrow right" onclick="slideItems('ethnic', 1)"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </section>
+
+  <!-- 3. Luxury Handbags & Clutches Section -->
+  <section id="handbags-section" class="category-full">
+    <div class="category-header-banner">
+      <video id="handbags-video" class="category-full-video" src="videos/vid3.mp4" loop autoplay muted playsinline></video>
+      <div class="category-banner-overlay">
+        <h3 class="category-full-title">Luxury Handbags & Clutches</h3>
+        <p class="category-subtitle">Statement Totes, Quilted Bags & Evening Pouches</p>
+      </div>
+      <button class="video-control-pill" onclick="toggleVideoPlayback('handbags-video', this)">
+        <i class="fas fa-pause"></i> Pause Video
+      </button>
+    </div>
+
+    <div class="item-slider" id="handbags-slider">
+      <button class="slider-arrow left" onclick="slideItems('handbags', -1)"><i class="fas fa-chevron-left"></i></button>
+      <div class="slider-items">
+        <div class="slider-item" data-index="0" data-id="h1" data-name="Quilted Chain Shoulder Bag" data-price="1599" data-img="images/bag1.png">
+          <span class="card-badge">Designer Pick</span>
+          <button class="wishlist-heart-btn" onclick="toggleWishlist('h1', 'Quilted Chain Shoulder Bag', 1599, 'images/bag1.png', this)"><i class="far fa-heart"></i></button>
+          <div class="product-img-wrapper">
+            <img src="images/bag1.png" alt="Quilted Shoulder Bag">
+            <button class="quick-view-overlay-btn" onclick="openQuickView('Quilted Chain Shoulder Bag', 1599, 'images/bag1.png', 'Premium black quilted vegan leather handbag with polished gold chain shoulder strap.')">Quick View</button>
+          </div>
+          <div class="item-name">Quilted Shoulder Bag</div>
+          <div class="item-price">₹1,599</div>
+          <button class="add-cart-card-btn" onclick="addToCart('h1', 'Quilted Chain Shoulder Bag', 1599, 'images/bag1.png')"><i class="fas fa-plus"></i> Add to Cart</button>
+        </div>
+
+        <div class="slider-item" data-index="1" data-id="h2" data-name="Velvet Evening Party Clutch" data-price="1199" data-img="images/pic9.jpg">
+          <span class="card-badge">Glam</span>
+          <button class="wishlist-heart-btn" onclick="toggleWishlist('h2', 'Velvet Evening Party Clutch', 1199, 'images/pic9.jpg', this)"><i class="far fa-heart"></i></button>
+          <div class="product-img-wrapper">
+            <img src="images/pic9.jpg" alt="Velvet Clutch">
+            <button class="quick-view-overlay-btn" onclick="openQuickView('Velvet Evening Party Clutch', 1199, 'images/pic9.jpg', 'Luxurious velvet clutch with crystal clasp detailing and detachable chain.')">Quick View</button>
+          </div>
+          <div class="item-name">Velvet Party Clutch</div>
+          <div class="item-price">₹1,199</div>
+          <button class="add-cart-card-btn" onclick="addToCart('h2', 'Velvet Evening Party Clutch', 1199, 'images/pic9.jpg')"><i class="fas fa-plus"></i> Add to Cart</button>
+        </div>
+
+        <div class="slider-item" data-index="2" data-id="h3" data-name="Vegan Leather Crossbody Tote" data-price="1899" data-img="images/pic10.jpg">
+          <button class="wishlist-heart-btn" onclick="toggleWishlist('h3', 'Vegan Leather Crossbody Tote', 1899, 'images/pic10.jpg', this)"><i class="far fa-heart"></i></button>
+          <div class="product-img-wrapper">
+            <img src="images/pic10.jpg" alt="Crossbody Tote">
+            <button class="quick-view-overlay-btn" onclick="openQuickView('Vegan Leather Crossbody Tote', 1899, 'images/pic10.jpg', 'Spacious structured daily tote with double handles and long shoulder strap.')">Quick View</button>
+          </div>
+          <div class="item-name">Crossbody Leather Tote</div>
+          <div class="item-price">₹1,899</div>
+          <button class="add-cart-card-btn" onclick="addToCart('h3', 'Vegan Leather Crossbody Tote', 1899, 'images/pic10.jpg')"><i class="fas fa-plus"></i> Add to Cart</button>
+        </div>
+
+        <div class="slider-item" data-index="3" data-id="h4" data-name="Crystal Box Pouch" data-price="1499" data-img="images/pic8.jpg">
+          <button class="wishlist-heart-btn" onclick="toggleWishlist('h4', 'Crystal Box Pouch', 1499, 'images/pic8.jpg', this)"><i class="far fa-heart"></i></button>
+          <div class="product-img-wrapper">
+            <img src="images/pic8.jpg" alt="Crystal Pouch">
+            <button class="quick-view-overlay-btn" onclick="openQuickView('Crystal Box Pouch', 1499, 'images/pic8.jpg', 'Sparkling hard-shell crystal pouch for wedding receptions & galas.')">Quick View</button>
+          </div>
+          <div class="item-name">Crystal Box Pouch</div>
+          <div class="item-price">₹1,499</div>
+          <button class="add-cart-card-btn" onclick="addToCart('h4', 'Crystal Box Pouch', 1499, 'images/pic8.jpg')"><i class="fas fa-plus"></i> Add to Cart</button>
+        </div>
+      </div>
+      <button class="slider-arrow right" onclick="slideItems('handbags', 1)"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </section>
+
+  <!-- Flash Sale Parallax Promo Banner -->
+  <section class="flash-sale-banner" id="flash-sale-banner">
+    <div class="flash-sale-content">
+      <div class="flash-sale-tag"><i class="fas fa-bolt"></i> Flash Sale Ending Soon</div>
+      <h2>Royal Festive Special — Extra 30% OFF</h2>
+      <p>Unlock an instant 30% discount across all luxury collections before the timer expires!</p>
+      
+      <!-- Live Countdown Timer -->
+      <div class="countdown-timer">
+        <div class="timer-unit"><span id="timer-hours">04</span><label>Hours</label></div>
+        <div class="timer-colon">:</div>
+        <div class="timer-unit"><span id="timer-minutes">23</span><label>Mins</label></div>
+        <div class="timer-colon">:</div>
+        <div class="timer-unit"><span id="timer-seconds">45</span><label>Secs</label></div>
+      </div>
+
+      <button class="cta-gold-btn" onclick="applyFlashCoupon()"><i class="fas fa-tags"></i> Claim 30% OFF Discount</button>
+    </div>
+  </section>
+
+  <!-- 4. Beauty & Sunglasses Section -->
+  <section id="beauty-section" class="category-full">
+    <div class="category-header-banner">
+      <video id="beauty-video" class="category-full-video" src="videos/vid1.mp4" loop autoplay muted playsinline></video>
+      <div class="category-banner-overlay">
+        <h3 class="category-full-title">Beauty, Watches & Sunglasses</h3>
+        <p class="category-subtitle">Cat-Eye Frames, Luxury Timepieces & Fragrances</p>
+      </div>
+      <button class="video-control-pill" onclick="toggleVideoPlayback('beauty-video', this)">
+        <i class="fas fa-pause"></i> Pause Video
+      </button>
+    </div>
+
+    <div class="item-slider" id="beauty-slider">
+      <button class="slider-arrow left" onclick="slideItems('beauty', -1)"><i class="fas fa-chevron-left"></i></button>
+      <div class="slider-items">
+        <div class="slider-item" data-index="0" data-id="b1" data-name="Oversized Cat-Eye Sunglasses Set" data-price="1999" data-img="images/beauty1.png">
+          <span class="card-badge">Luxe Bundle</span>
+          <button class="wishlist-heart-btn" onclick="toggleWishlist('b1', 'Oversized Cat-Eye Sunglasses Set', 1999, 'images/beauty1.png', this)"><i class="far fa-heart"></i></button>
+          <div class="product-img-wrapper">
+            <img src="images/beauty1.png" alt="Cat-Eye Sunglasses & Watch">
+            <button class="quick-view-overlay-btn" onclick="openQuickView('Oversized Cat-Eye Sunglasses Set', 1999, 'images/beauty1.png', 'UV400 protection vintage cat-eye sunglasses bundled with a rose gold mesh watch.')">Quick View</button>
+          </div>
+          <div class="item-name">Cat-Eye Sunglasses Set</div>
+          <div class="item-price">₹1,999</div>
+          <button class="add-cart-card-btn" onclick="addToCart('b1', 'Oversized Cat-Eye Sunglasses Set', 1999, 'images/beauty1.png')"><i class="fas fa-plus"></i> Add to Cart</button>
+        </div>
+
+        <div class="slider-item" data-index="1" data-id="b2" data-name="Oud Floral Eau de Parfum 50ml" data-price="1699" data-img="images/pic9.jpg">
+          <span class="card-badge">Signature</span>
+          <button class="wishlist-heart-btn" onclick="toggleWishlist('b2', 'Oud Floral Eau de Parfum 50ml', 1699, 'images/pic9.jpg', this)"><i class="far fa-heart"></i></button>
+          <div class="product-img-wrapper">
+            <img src="images/pic9.jpg" alt="Eau de Parfum">
+            <button class="quick-view-overlay-btn" onclick="openQuickView('Oud Floral Eau de Parfum 50ml', 1699, 'images/pic9.jpg', 'Long-lasting signature perfume blend with notes of Damascus Rose and rich Oud.')">Quick View</button>
+          </div>
+          <div class="item-name">Oud Floral Perfume</div>
+          <div class="item-price">₹1,699</div>
+          <button class="add-cart-card-btn" onclick="addToCart('b2', 'Oud Floral Eau de Parfum 50ml', 1699, 'images/pic9.jpg')"><i class="fas fa-plus"></i> Add to Cart</button>
+        </div>
+
+        <div class="slider-item" data-index="2" data-id="b3" data-name="Matte Velvet Lipstick Trio" data-price="799" data-img="images/pic6.jpg">
+          <button class="wishlist-heart-btn" onclick="toggleWishlist('b3', 'Matte Velvet Lipstick Trio', 799, 'images/pic6.jpg', this)"><i class="far fa-heart"></i></button>
+          <div class="product-img-wrapper">
+            <img src="images/pic6.jpg" alt="Lipstick Trio">
+            <button class="quick-view-overlay-btn" onclick="openQuickView('Matte Velvet Lipstick Trio', 799, 'images/pic6.jpg', 'Non-drying 12-hour smudge-proof matte lipstick trio in nude, crimson and berry shades.')">Quick View</button>
+          </div>
+          <div class="item-name">Matte Lipstick Trio</div>
+          <div class="item-price">₹799</div>
+          <button class="add-cart-card-btn" onclick="addToCart('b3', 'Matte Velvet Lipstick Trio', 799, 'images/pic6.jpg')"><i class="fas fa-plus"></i> Add to Cart</button>
+        </div>
+
+        <div class="slider-item" data-index="3" data-id="b4" data-name="Rose Gold Diamond Watch" data-price="1899" data-img="images/pic10.jpg">
+          <button class="wishlist-heart-btn" onclick="toggleWishlist('b4', 'Rose Gold Diamond Watch', 1899, 'images/pic10.jpg', this)"><i class="far fa-heart"></i></button>
+          <div class="product-img-wrapper">
+            <img src="images/pic10.jpg" alt="Diamond Watch">
+            <button class="quick-view-overlay-btn" onclick="openQuickView('Rose Gold Diamond Watch', 1899, 'images/pic10.jpg', 'Quartz movement timepiece featuring crystal indices and rose gold bracelet.')">Quick View</button>
+          </div>
+          <div class="item-name">Rose Gold Watch</div>
+          <div class="item-price">₹1,899</div>
+          <button class="add-cart-card-btn" onclick="addToCart('b4', 'Rose Gold Diamond Watch', 1899, 'images/pic10.jpg')"><i class="fas fa-plus"></i> Add to Cart</button>
+        </div>
+      </div>
+      <button class="slider-arrow right" onclick="slideItems('beauty', 1)"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </section>
+
+  <!-- 5. Accessories Section -->
+  <section id="accessories-section" class="category-full">
+    <div class="category-header-banner">
+      <video id="accessories-video" class="category-full-video" src="videos/vid1.mp4" loop autoplay muted playsinline poster="https://img.icons8.com/color/96/000000/necklace.png"></video>
+      <div class="category-banner-overlay">
+        <h3 class="category-full-title">Accessories & Fine Jewelry</h3>
+        <p class="category-subtitle">Glamorous Touches to Complete Your Look</p>
+      </div>
+      <button class="video-control-pill" onclick="toggleVideoPlayback('accessories-video', this)">
+        <i class="fas fa-pause"></i> Pause Video
+      </button>
+    </div>
+
+    <div class="item-slider" id="accessories-slider">
+      <button class="slider-arrow left" onclick="slideItems('accessories', -1)"><i class="fas fa-chevron-left"></i></button>
+      <div class="slider-items">
+        <div class="slider-item" data-index="0" data-id="a1" data-name="Golden Minimalist Ring" data-price="299" data-img="images/pic6.jpg">
+          <button class="wishlist-heart-btn" onclick="toggleWishlist('a1', 'Golden Minimalist Ring', 299, 'images/pic6.jpg', this)"><i class="far fa-heart"></i></button>
+          <div class="product-img-wrapper">
+            <img src="images/pic6.jpg" alt="Ring">
+            <button class="quick-view-overlay-btn" onclick="openQuickView('Golden Minimalist Ring', 299, 'images/pic6.jpg', '18K Gold plated adjustable stacked fashion ring.')">Quick View</button>
+          </div>
+          <div class="item-name">Minimalist Ring</div>
+          <div class="item-price">₹299</div>
+          <button class="add-cart-card-btn" onclick="addToCart('a1', 'Golden Minimalist Ring', 299, 'images/pic6.jpg')"><i class="fas fa-plus"></i> Add to Cart</button>
+        </div>
+
+        <div class="slider-item" data-index="1" data-id="a2" data-name="Snake Earrings" data-price="399" data-img="images/pic7.jpg">
+          <span class="card-badge">Popular</span>
+          <button class="wishlist-heart-btn" onclick="toggleWishlist('a2', 'Snake Earrings', 399, 'images/pic7.jpg', this)"><i class="far fa-heart"></i></button>
+          <div class="product-img-wrapper">
+            <img src="images/pic7.jpg" alt="Snake Earrings">
+            <button class="quick-view-overlay-btn" onclick="openQuickView('Snake Earrings', 399, 'images/pic7.jpg', 'Bold statement snake motif drop earrings with crystal eyes.')">Quick View</button>
+          </div>
+          <div class="item-name">Snake Earrings</div>
+          <div class="item-price">₹399</div>
+          <button class="add-cart-card-btn" onclick="addToCart('a2', 'Snake Earrings', 399, 'images/pic7.jpg')"><i class="fas fa-plus"></i> Add to Cart</button>
+        </div>
+
+        <div class="slider-item" data-index="2" data-id="a3" data-name="Snakeskin Bracelets" data-price="899" data-img="images/pic8.jpg">
+          <button class="wishlist-heart-btn" onclick="toggleWishlist('a3', 'Snakeskin Bracelets', 899, 'images/pic8.jpg', this)"><i class="far fa-heart"></i></button>
+          <div class="product-img-wrapper">
+            <img src="images/pic8.jpg" alt="Snakeskin Bracelets">
+            <button class="quick-view-overlay-btn" onclick="openQuickView('Snakeskin Bracelets', 899, 'images/pic8.jpg', 'Textured cuff bracelet set with metallic snake texture.')">Quick View</button>
+          </div>
+          <div class="item-name">Snakeskin Bracelets</div>
+          <div class="item-price">₹899</div>
+          <button class="add-cart-card-btn" onclick="addToCart('a3', 'Snakeskin Bracelets', 899, 'images/pic8.jpg')"><i class="fas fa-plus"></i> Add to Cart</button>
+        </div>
+
+        <div class="slider-item" data-index="3" data-id="a4" data-name="Charm Necklace" data-price="1199" data-img="images/pic9.jpg">
+          <span class="card-badge">Luxury</span>
+          <button class="wishlist-heart-btn" onclick="toggleWishlist('a4', 'Charm Necklace', 1199, 'images/pic9.jpg', this)"><i class="far fa-heart"></i></button>
+          <div class="product-img-wrapper">
+            <img src="images/pic9.jpg" alt="Charm Necklace">
+            <button class="quick-view-overlay-btn" onclick="openQuickView('Charm Necklace', 1199, 'images/pic9.jpg', 'Multi-layered charm pendant necklace with polished gold chain.')">Quick View</button>
+          </div>
+          <div class="item-name">Charm Necklace</div>
+          <div class="item-price">₹1,199</div>
+          <button class="add-cart-card-btn" onclick="addToCart('a4', 'Charm Necklace', 1199, 'images/pic9.jpg')"><i class="fas fa-plus"></i> Add to Cart</button>
+        </div>
+
+        <div class="slider-item" data-index="4" data-id="a5" data-name="Leather Gloves" data-price="499" data-img="images/pic10.jpg">
+          <button class="wishlist-heart-btn" onclick="toggleWishlist('a5', 'Leather Gloves', 499, 'images/pic10.jpg', this)"><i class="far fa-heart"></i></button>
+          <div class="product-img-wrapper">
+            <img src="images/pic10.jpg" alt="Leather Gloves">
+            <button class="quick-view-overlay-btn" onclick="openQuickView('Leather Gloves', 499, 'images/pic10.jpg', 'Supple touch-screen compatible leather gloves with fleece lining.')">Quick View</button>
+          </div>
+          <div class="item-name">Leather Gloves</div>
+          <div class="item-price">₹499</div>
+          <button class="add-cart-card-btn" onclick="addToCart('a5', 'Leather Gloves', 499, 'images/pic10.jpg')"><i class="fas fa-plus"></i> Add to Cart</button>
+        </div>
+      </div>
+      <button class="slider-arrow right" onclick="slideItems('accessories', 1)"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </section>
+
+  <!-- 6. Shoes Section -->
+  <section id="shoes-section" class="category-full">
+    <div class="category-header-banner">
+      <video id="shoes-video" class="category-full-video" src="videos/vid4.mp4" loop autoplay muted playsinline poster="https://img.icons8.com/color/96/000000/high-heeled-shoe.png"></video>
+      <div class="category-banner-overlay">
+        <h3 class="category-full-title">Shoes & Footwear</h3>
+        <p class="category-subtitle">Step Out In Confidence & Comfort</p>
+      </div>
+      <button class="video-control-pill" onclick="toggleVideoPlayback('shoes-video', this)">
+        <i class="fas fa-pause"></i> Pause Video
+      </button>
+    </div>
+
+    <div class="item-slider" id="shoes-slider">
+      <button class="slider-arrow left" onclick="slideItems('shoes', -1)"><i class="fas fa-chevron-left"></i></button>
+      <div class="slider-items">
+        <div class="slider-item" data-index="0" data-id="s1" data-name="Ankle Boots" data-price="999" data-img="images/pic11.jpg">
+          <span class="card-badge">Hot</span>
+          <button class="wishlist-heart-btn" onclick="toggleWishlist('s1', 'Ankle Boots', 999, 'images/pic11.jpg', this)"><i class="far fa-heart"></i></button>
+          <div class="product-img-wrapper">
+            <img src="images/pic11.jpg" alt="Ankle Boots">
+            <button class="quick-view-overlay-btn" onclick="openQuickView('Ankle Boots', 999, 'images/pic11.jpg', 'Chic block heel suede ankle boots with side zip closure.')">Quick View</button>
+          </div>
+          <div class="item-name">Ankle Boots</div>
+          <div class="item-price">₹999</div>
+          <button class="add-cart-card-btn" onclick="addToCart('s1', 'Ankle Boots', 999, 'images/pic11.jpg')"><i class="fas fa-plus"></i> Add to Cart</button>
+        </div>
+
+        <div class="slider-item" data-index="1" data-id="s2" data-name="Faux-Patent Heel" data-price="1299" data-img="images/pic12.jpg">
+          <span class="card-badge">Stiletto</span>
+          <button class="wishlist-heart-btn" onclick="toggleWishlist('s2', 'Faux-Patent Heel', 1299, 'images/pic12.jpg', this)"><i class="far fa-heart"></i></button>
+          <div class="product-img-wrapper">
+            <img src="images/pic12.jpg" alt="Faux-Patent Heel">
+            <button class="quick-view-overlay-btn" onclick="openQuickView('Faux-Patent Heel', 1299, 'images/pic12.jpg', 'Glossy patent leather pumps with comfortable cushioned sole.')">Quick View</button>
+          </div>
+          <div class="item-name">Faux-Patent Heel</div>
+          <div class="item-price">₹1,299</div>
+          <button class="add-cart-card-btn" onclick="addToCart('s2', 'Faux-Patent Heel', 1299, 'images/pic12.jpg')"><i class="fas fa-plus"></i> Add to Cart</button>
+        </div>
+
+        <div class="slider-item" data-index="2" data-id="s3" data-name="Strappy Sandals" data-price="799" data-img="images/pic13.jpg">
+          <button class="wishlist-heart-btn" onclick="toggleWishlist('s3', 'Strappy Sandals', 799, 'images/pic13.jpg', this)"><i class="far fa-heart"></i></button>
+          <div class="product-img-wrapper">
+            <img src="images/pic13.jpg" alt="Sandal">
+            <button class="quick-view-overlay-btn" onclick="openQuickView('Strappy Sandals', 799, 'images/pic13.jpg', 'Elegant flat strappy sandals with metallic buckle strap.')">Quick View</button>
+          </div>
+          <div class="item-name">Strappy Sandals</div>
+          <div class="item-price">₹799</div>
+          <button class="add-cart-card-btn" onclick="addToCart('s3', 'Strappy Sandals', 799, 'images/pic13.jpg')"><i class="fas fa-plus"></i> Add to Cart</button>
+        </div>
+
+        <div class="slider-item" data-index="3" data-id="s4" data-name="Running Trainers" data-price="1499" data-img="images/pic14.jpg">
+          <button class="wishlist-heart-btn" onclick="toggleWishlist('s4', 'Running Trainers', 1499, 'images/pic14.jpg', this)"><i class="far fa-heart"></i></button>
+          <div class="product-img-wrapper">
+            <img src="images/pic14.jpg" alt="Running Trainers">
+            <button class="quick-view-overlay-btn" onclick="openQuickView('Running Trainers', 1499, 'images/pic14.jpg', 'Breathable lightweight mesh sneakers for casual and athletic wear.')">Quick View</button>
+          </div>
+          <div class="item-name">Running Trainers</div>
+          <div class="item-price">₹1,499</div>
+          <button class="add-cart-card-btn" onclick="addToCart('s4', 'Running Trainers', 1499, 'images/pic14.jpg')"><i class="fas fa-plus"></i> Add to Cart</button>
+        </div>
+
+        <div class="slider-item" data-index="4" data-id="s5" data-name="Denim Buckle Shoes" data-price="699" data-img="images/pic15.jpg">
+          <button class="wishlist-heart-btn" onclick="toggleWishlist('s5', 'Denim Buckle Shoes', 699, 'images/pic15.jpg', this)"><i class="far fa-heart"></i></button>
+          <div class="product-img-wrapper">
+            <img src="images/pic15.jpg" alt="Denim Buckle">
+            <button class="quick-view-overlay-btn" onclick="openQuickView('Denim Buckle Shoes', 699, 'images/pic15.jpg', 'Trendy denim fabric slip-on shoes with bold front buckle accent.')">Quick View</button>
+          </div>
+          <div class="item-name">Denim Buckle</div>
+          <div class="item-price">₹699</div>
+          <button class="add-cart-card-btn" onclick="addToCart('s5', 'Denim Buckle Shoes', 699, 'images/pic15.jpg')"><i class="fas fa-plus"></i> Add to Cart</button>
+        </div>
+      </div>
+      <button class="slider-arrow right" onclick="slideItems('shoes', 1)"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features">
+    <div class="features-title-group">
+      <h2>Why Drape &amp; Dazzle Experience?</h2>
+      <p>Unmatched quality, seamless shipping, and dedicated 24/7 client care.</p>
+    </div>
+
+    <div class="features-list">
+      <div class="feature-item">
+        <div class="feature-img-box">
+          <img class="feature-img" src="images/del.jpg" alt="Fast Delivery">
+        </div>
+        <h4>Express Delivery</h4>
+        <p>Doorstep delivery across major locations within 48 hours.</p>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-img-box">
+          <img class="feature-img" src="images/ret.jpg" alt="Easy Returns">
+        </div>
+        <h4>Hassle-Free Returns</h4>
+        <p>14-day easy return policy with instant store credit or refund.</p>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-img-box">
+          <img class="feature-img" src="images/sec.jpg" alt="Secure Payments">
+        </div>
+        <h4>100% Encrypted Checkout</h4>
+        <p>All major cards, UPI, and Netbanking fully secured with 256-bit SSL.</p>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-img-box">
+          <img class="feature-img" src="images/qua.png" alt="Top Quality">
+        </div>
+        <h4>Curated Luxury</h4>
+        <p>Hand-inspected premium stitching and fabric quality guarantee.</p>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-img-box">
+          <img class="feature-img" src="images/24.jpg" alt="24/7 Support">
+        </div>
+        <h4>VIP 24/7 Support</h4>
+        <p>Dedicated personal styling assistants available round-the-clock.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Reviews Section -->
+  <section id="reviews-section" class="reviews-section">
+    <div class="reviews-header">
+      <h2>Loved By Over 10,000+ Women</h2>
+      <div class="rating-badge-large">
+        <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+        <strong style="color:var(--primary); font-size:1.1rem; margin-left:0.5rem;">4.9 / 5</strong>
+        <span style="color:var(--text-muted); font-size:0.9rem; margin-left:0.4rem;">(Based on 1,420+ verified buyer reviews)</span>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p class="review-text">"The Velvet Anarkali Suit is drop dead gorgeous! The gold zardozi stitching looks so royal in real life. Express delivery arrived in just 2 days!"</p>
+        <div class="reviewer-info">
+          <div class="reviewer-avatar">PS</div>
+          <div>
+            <div class="reviewer-name">Priya Sharma <i class="fas fa-check-circle verified-icon" title="Verified Buyer"></i></div>
+            <div class="reviewer-meta">Mumbai • Purchased Velvet Anarkali</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p class="review-text">"Quilted Chain Shoulder Bag feels and looks like a ₹15,000 designer handbag! Heavy gold chain, soft leather finish. Totally in love!"</p>
+        <div class="reviewer-info">
+          <div class="reviewer-avatar">AR</div>
+          <div>
+            <div class="reviewer-name">Ananya Roy <i class="fas fa-check-circle verified-icon" title="Verified Buyer"></i></div>
+            <div class="reviewer-meta">New Delhi • Purchased Quilted Shoulder Bag</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p class="review-text">"The Cat-Eye Sunglasses & Rose Gold Watch bundle is incredible value for money. Fits perfectly and packaging felt like opening a luxury gift!"</p>
+        <div class="reviewer-info">
+          <div class="reviewer-avatar">SP</div>
+          <div>
+            <div class="reviewer-name">Sneha Patel <i class="fas fa-check-circle verified-icon" title="Verified Buyer"></i></div>
+            <div class="reviewer-meta">Bangalore • Purchased Sunglasses Set</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instagram Lookbook Feed Section -->
+  <section class="insta-feed-section">
+    <div class="insta-header">
+      <div class="lab-badge"><i class="fab fa-instagram"></i> Social Community</div>
+      <h2>#DrapeAndDazzle Lookbook</h2>
+      <p>Tag <strong>@DrapeAndDazzle</strong> on Instagram for a chance to be featured in our official gallery</p>
+    </div>
+
+    <div class="insta-grid">
+      <div class="insta-grid-item">
+        <img src="images/pic1.jpg" alt="Lookbook 1">
+        <div class="insta-overlay-hover"><i class="fas fa-heart"></i> 1.4k</div>
+      </div>
+      <div class="insta-grid-item">
+        <img src="images/ethnic1.png" alt="Lookbook 2">
+        <div class="insta-overlay-hover"><i class="fas fa-heart"></i> 2.8k</div>
+      </div>
+      <div class="insta-grid-item">
+        <img src="images/bag1.png" alt="Lookbook 3">
+        <div class="insta-overlay-hover"><i class="fas fa-heart"></i> 980</div>
+      </div>
+      <div class="insta-grid-item">
+        <img src="images/beauty1.png" alt="Lookbook 4">
+        <div class="insta-overlay-hover"><i class="fas fa-heart"></i> 3.1k</div>
+      </div>
+      <div class="insta-grid-item">
+        <img src="images/pic5.jpg" alt="Lookbook 5">
+        <div class="insta-overlay-hover"><i class="fas fa-heart"></i> 1.9k</div>
+      </div>
+      <div class="insta-grid-item">
+        <img src="images/pic12.jpg" alt="Lookbook 6">
+        <div class="insta-overlay-hover"><i class="fas fa-heart"></i> 2.2k</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer id="contact">
+    <div class="footer-content">
+      <h3 style="font-family: var(--font-serif); font-size: 2rem; color: var(--accent); margin-bottom: 0.5rem;">Drape &amp; Dazzle Fashion House</h3>
+      <p>Contact Us: <a href="mailto:anandkomal004@gmail.com" style="color:var(--accent); text-decoration: underline;">anandkomal004@gmail.com</a></p>
+      
+      <div class="contact-options">
+        <a href="https://www.linkedin.com/company/dress-up-corporation/" target="_blank" class="social-pill linkedin" title="LinkedIn">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="https://www.instagram.com/_dress__up__/" target="_blank" class="social-pill instagram" title="Instagram">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://facebook.com" target="_blank" class="social-pill facebook" title="Facebook">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+      </div>
+
+      <!-- Accepted Payment Badges Bar -->
+      <div class="accepted-payments-bar">
+        <i class="fab fa-google-pay" title="GPay"></i>
+        <i class="fab fa-cc-visa" title="Visa"></i>
+        <i class="fab fa-cc-mastercard" title="Mastercard"></i>
+        <i class="fab fa-apple-pay" title="Apple Pay"></i>
+        <span class="security-badge"><i class="fas fa-lock"></i> 256-Bit SSL Encrypted</span>
+      </div>
+
+      <p style="margin-top:1.5rem;">&copy; 2026 Drape &amp; Dazzle Corporate. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay" onclick="handleOverlayClick(event, 'cart-drawer-overlay')">
+    <div class="cart-drawer">
+      <div class="cart-drawer-header">
+        <h3><i class="fas fa-shopping-bag" style="color: var(--accent); margin-right: 0.5rem;"></i> Your Bag</h3>
+        <button class="close-drawer-btn" onclick="toggleCartDrawer(false)"><i class="fas fa-times"></i></button>
+      </div>
+      
+      <div class="cart-drawer-body" id="cart-drawer-body">
+        <!-- Rendered dynamically via JS -->
+      </div>
+
+      <div class="cart-drawer-footer">
+        <div class="promo-code-group">
+          <input type="text" id="promo-input" placeholder="Promo code (e.g. DAZZLE10)">
+          <button onclick="applyPromoCode()">Apply</button>
+        </div>
+        <div class="cart-subtotal-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal-price">₹0</span>
+        </div>
+        <a href="cart.html" style="display:block; text-align:center; padding:0.65rem; background:rgba(255,255,255,0.08); border:1px solid var(--accent); border-radius:12px; color:var(--accent); text-decoration:none; font-weight:700; font-size:0.9rem; margin-bottom:0.6rem; transition:var(--transition);">
+          <i class="fas fa-shopping-bag"></i> View Full Cart Page
+        </a>
+        <button class="checkout-btn" onclick="triggerCheckout()">Proceed to Secure Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div class="wishlist-modal-overlay" id="wishlist-modal-overlay" onclick="handleOverlayClick(event, 'wishlist-modal-overlay')">
+    <div class="wishlist-modal">
+      <div class="wishlist-header">
+        <h3><i class="fas fa-heart" style="color: var(--accent); margin-right: 0.5rem;"></i> Your Saved Favorites</h3>
+        <button class="close-drawer-btn" onclick="toggleWishlistModal(false)"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="wishlist-body" id="wishlist-body">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Quick View Modal -->
+  <div class="quickview-modal-overlay" id="quickview-modal-overlay" onclick="handleOverlayClick(event, 'quickview-modal-overlay')">
+    <div class="quickview-modal">
+      <span class="quickview-close" onclick="closeQuickView()">&times;</span>
+      <div class="quickview-img-side">
+        <img id="qv-img" src="" alt="Product Details">
+      </div>
+      <div class="quickview-details-side">
+        <h3 class="quickview-title" id="qv-title">Product Name</h3>
+        <div class="quickview-price" id="qv-price">₹0</div>
+        <div class="stock-badge"><i class="fas fa-check-circle"></i> In Stock & Ready to Ship</div>
+        
+        <p id="qv-desc" style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.95rem;"></p>
+
+        <div class="option-group">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">
+            <label style="margin-bottom:0;">Select Size</label>
+            <span onclick="toggleSizeGuideModal(true)" style="color:var(--maroon); cursor:pointer; text-decoration:underline; font-size:0.8rem; font-weight:700;">📏 Size Guide</span>
+          </div>
+          <div class="size-options">
+            <button class="size-btn active">S</button>
+            <button class="size-btn">M</button>
+            <button class="size-btn">L</button>
+            <button class="size-btn">XL</button>
+          </div>
+        </div>
+
+        <button class="cta-primary" id="qv-add-btn" style="width: 100%; border-radius: 12px;"><i class="fas fa-shopping-bag"></i> Add to Shopping Bag</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Checkout Modal -->
+  <div class="checkout-modal-overlay" id="checkout-modal-overlay" onclick="handleOverlayClick(event, 'checkout-modal-overlay')">
+    <div class="checkout-modal">
+      <div class="checkout-header">
+        <h3><i class="fas fa-lock" style="color: var(--accent); margin-right: 0.5rem;"></i> Express Checkout</h3>
+        <button class="close-drawer-btn" onclick="toggleCheckoutModal(false)"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="checkout-body">
+        <form id="checkout-form" onsubmit="proceedToPaymentGateway(event)">
+          <div class="checkout-grid" style="grid-template-columns: 1fr;">
+            <!-- Shipping Address -->
+            <div class="checkout-section">
+              <h4 class="checkout-section-title"><i class="fas fa-map-marker-alt"></i> Shipping &amp; Delivery Address</h4>
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="cust-name" required placeholder="e.g. Komal Anand">
+              </div>
+              <div class="form-group">
+                <label>Mobile Phone (for Delivery SMS)</label>
+                <input type="tel" id="cust-phone" required placeholder="e.g. 9876543210">
+              </div>
+              <div class="form-group">
+                <label>Shipping Address</label>
+                <input type="text" id="cust-address" required placeholder="Flat No., Building Name, Street Name">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>City</label>
+                  <input type="text" id="cust-city" required placeholder="e.g. New Delhi">
+                </div>
+                <div class="form-group">
+                  <label>PIN Code</label>
+                  <input type="text" id="cust-pin" required placeholder="110001">
+                </div>
+              </div>
+
+              <div class="checkout-summary-box" style="margin-top:1rem;">
+                <h4 class="checkout-section-title" style="margin-bottom:0.8rem;"><i class="fas fa-receipt"></i> Order Total</h4>
+                <div class="summary-line"><span>Subtotal</span><span id="co-subtotal">₹0</span></div>
+                <div class="summary-line"><span>Shipping</span><span style="color:#2e7d32; font-weight:700;">FREE Express</span></div>
+                <div class="summary-line" id="co-discount-row" style="display:none; color:var(--maroon);"><span>Discount</span><span id="co-discount-val">-₹0</span></div>
+                <div class="summary-line total-line"><span>Total Payable</span><span id="co-total">₹0</span></div>
+              </div>
+
+              <button type="submit" class="checkout-btn" style="margin-top:1.2rem;">
+                Proceed to Payment Gateway <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Payment Gateway Modal (Scanner & Card Payment) -->
+  <div class="checkout-modal-overlay" id="payment-gateway-modal-overlay" style="position:fixed; inset:0; background:rgba(0,0,0,0.85); backdrop-filter:blur(8px); z-index:1000; display:none; align-items:center; justify-content:center;">
+    <div style="background:var(--white); width:95%; max-width:850px; border-radius:24px; padding:2rem; position:relative; box-shadow:0 25px 60px rgba(0,0,0,0.4); overflow:hidden;">
+      
+      <!-- Gateway Header -->
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-light); padding-bottom:1.2rem; margin-bottom:1.5rem;">
+        <div>
+          <span style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:1px; color:var(--accent);">256-Bit Encrypted Payment</span>
+          <h3 style="font-family:var(--font-serif); font-size:1.6rem; color:var(--primary); margin:0.2rem 0 0 0;"><i class="fas fa-shield-alt" style="color:var(--maroon); margin-right:0.5rem;"></i> Drape &amp; Dazzle Checkout</h3>
+        </div>
+        <div style="text-align:right;">
+          <span style="font-size:0.8rem; color:var(--text-muted);">Amount Payable</span>
+          <div style="font-size:1.5rem; font-weight:800; color:var(--maroon);" id="pg-payable-amount">₹0</div>
+          <span style="font-size:0.75rem; color:#2e7d32; font-weight:700;"><i class="far fa-clock"></i> Pay within <span id="pg-timer">04:59</span></span>
+        </div>
+      </div>
+
+      <!-- Gateway Body Grid -->
+      <div style="display:flex; gap:1.5rem; min-height:360px;">
+        <!-- Left Sidebar Tabs -->
+        <div class="pg-tabs-sidebar">
+          <button type="button" class="pg-tab-btn active" id="pg-tab-UPI" onclick="switchPGTab('UPI')">
+            <i class="fab fa-google-pay" style="color:#4285F4; font-size:1.3rem;"></i>
+            <div>
+              <div style="font-weight:700;">UPI / QR Scanner</div>
+              <div style="font-size:0.72rem; color:var(--text-muted);">Scan &amp; Pay instantly</div>
+            </div>
+          </button>
+
+          <button type="button" class="pg-tab-btn" id="pg-tab-Card" onclick="switchPGTab('Card')">
+            <i class="far fa-credit-card" style="color:var(--maroon); font-size:1.1rem;"></i>
+            <div>
+              <div style="font-weight:700;">Credit / Debit Card</div>
+              <div style="font-size:0.72rem; color:var(--text-muted);">Visa, Mastercard, Amex</div>
+            </div>
+          </button>
+
+          <button type="button" class="pg-tab-btn" id="pg-tab-NetBanking" onclick="switchPGTab('NetBanking')">
+            <i class="fas fa-university" style="color:#c5a059; font-size:1.1rem;"></i>
+            <div>
+              <div style="font-weight:700;">Net Banking</div>
+              <div style="font-size:0.72rem; color:var(--text-muted);">All major Indian banks</div>
+            </div>
+          </button>
+
+          <button type="button" class="pg-tab-btn" id="pg-tab-COD" onclick="switchPGTab('COD')">
+            <i class="fas fa-hand-holding-usd" style="color:#2e7d32; font-size:1.1rem;"></i>
+            <div>
+              <div style="font-weight:700;">Cash on Delivery</div>
+              <div style="font-size:0.72rem; color:var(--text-muted);">Pay upon package arrival</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Right Content Panels -->
+        <div style="flex:1;">
+          
+          <!-- UPI & Live QR Scanner Tab -->
+          <div class="pg-tab-content" id="pg-content-UPI" style="display:block;">
+            <div style="text-align:center;">
+              <span class="badge" style="background:#e8f5e9; color:#2e7d32; padding:0.4rem 0.8rem; font-size:0.78rem; margin-bottom:0.5rem; display:inline-block;"><i class="fas fa-camera"></i> Verified UPI ID: 8080510819@superyes</span>
+              <p style="font-size:0.88rem; color:var(--primary); font-weight:600; margin-bottom:0.5rem;">Scan with GPay, PhonePe, Paytm or BHIM app to pay</p>
+              
+              <!-- Animated Beam QR Scanner Wrapper -->
+              <div class="qr-scanner-wrapper">
+                <div class="qr-scan-beam"></div>
+                <img src="images/my_upi_qr.png" alt="UPI QR Scanner Code 8080510819@superyes">
+              </div>
+
+              <div style="display:flex; justify-content:center; gap:0.8rem; margin-bottom:1rem; font-size:1.3rem;">
+                <i class="fab fa-google-pay" style="color:#4285F4;" title="GPay"></i>
+                <i class="fas fa-mobile-alt" style="color:#5f259f;" title="PhonePe"></i>
+                <i class="fas fa-wallet" style="color:#00baf2;" title="Paytm"></i>
+                <i class="fas fa-university" style="color:#f26522;" title="BHIM UPI"></i>
+              </div>
+
+              <div style="max-width:380px; margin:0 auto; display:flex; gap:0.5rem; margin-bottom:1.2rem;">
+                <input type="text" id="pg-vpa-handle" value="8080510819@superyes" placeholder="Enter VPA (e.g. 8080510819@superyes)" style="flex:1; padding:0.6rem 0.8rem; border:1px solid var(--border-light); border-radius:10px; font-size:0.88rem; font-weight:600;">
+                <button type="button" class="cta-secondary" style="padding:0.6rem 1rem; border-radius:10px; font-size:0.82rem;" onclick="showToast('Payment link requested for 8080510819@superyes!', 'fa-mobile-alt')">Send Link</button>
+              </div>
+
+              <button type="button" class="cart-checkout-btn" style="border-radius:30px; font-size:1rem; padding:0.9rem;" onclick="executePaymentCompletion('UPI QR Scanner')">
+                <i class="fas fa-qrcode"></i> I Have Scanned &amp; Paid <span id="pg-btn-amt-upi">₹0</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Credit/Debit Card Tab -->
+          <div class="pg-tab-content" id="pg-content-Card" style="display:none;">
+            <div class="card-widget-wrapper" style="margin-top:0;">
+              <div class="credit-card-3d" id="credit-card-3d">
+                <div class="card-face front">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div class="card-chip"></div>
+                    <div class="card-logo-brand" id="card-brand-display">LUXURY CARD</div>
+                  </div>
+                  <div class="card-number-display" id="card-num-display">•••• •••• •••• ••••</div>
+                  <div class="card-holder-exp">
+                    <div>
+                      <div class="card-label">Card Holder</div>
+                      <div class="card-val" id="card-name-display">YOUR NAME</div>
+                    </div>
+                    <div style="text-align:right;">
+                      <div class="card-label">Expires</div>
+                      <div class="card-val" id="card-exp-display">MM/YY</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-face back">
+                  <div class="magnetic-strip"></div>
+                  <div style="padding:0 1.5rem; margin-top:0.5rem;">
+                    <div class="card-label" style="color:#fff;">CVV Security Code</div>
+                    <div class="signature-cvv-strip" id="card-cvv-display">•••</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:0.6rem; max-width:400px; margin:0 auto 1.2rem auto;">
+              <input type="text" id="card-num-input" placeholder="Card Number (4532 XXXX XXXX 8920)" maxlength="19" oninput="updateCardPreview()" style="padding:0.65rem 0.8rem; border:1px solid var(--border-light); border-radius:8px; font-size:0.85rem;">
+              <input type="text" id="card-name-input" placeholder="Cardholder Name" oninput="updateCardPreview()" style="padding:0.65rem 0.8rem; border:1px solid var(--border-light); border-radius:8px; font-size:0.85rem;">
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem;">
+                <input type="text" id="card-exp-input" placeholder="MM / YY" maxlength="5" oninput="updateCardPreview()" style="padding:0.65rem 0.8rem; border:1px solid var(--border-light); border-radius:8px; font-size:0.85rem;">
+                <input type="password" id="card-cvv-input" placeholder="CVV" maxlength="4" onfocus="flipCard(true)" onblur="flipCard(false)" oninput="updateCardPreview()" style="padding:0.65rem 0.8rem; border:1px solid var(--border-light); border-radius:8px; font-size:0.85rem;">
+              </div>
+            </div>
+
+            <button type="button" class="cart-checkout-btn" style="border-radius:30px; font-size:1rem; padding:0.9rem; max-width:400px; margin:0 auto;" onclick="executePaymentCompletion('Credit / Debit Card')">
+              <i class="fas fa-lock"></i> Authorize &amp; Pay <span id="pg-btn-amt-card">₹0</span>
+            </button>
+          </div>
+
+          <!-- Net Banking Tab -->
+          <div class="pg-tab-content" id="pg-content-NetBanking" style="display:none;">
+            <p style="font-size:0.9rem; font-weight:700; color:var(--primary); margin-bottom:0.5rem;">Select Your Bank:</p>
+            <div class="pg-bank-grid">
+              <div class="pg-bank-chip selected" onclick="selectBankChip(this, 'HDFC Bank')"><i class="fas fa-university"></i> HDFC Bank</div>
+              <div class="pg-bank-chip" onclick="selectBankChip(this, 'ICICI Bank')"><i class="fas fa-university"></i> ICICI Bank</div>
+              <div class="pg-bank-chip" onclick="selectBankChip(this, 'State Bank of India')"><i class="fas fa-university"></i> SBI</div>
+              <div class="pg-bank-chip" onclick="selectBankChip(this, 'Axis Bank')"><i class="fas fa-university"></i> Axis Bank</div>
+              <div class="pg-bank-chip" onclick="selectBankChip(this, 'Kotak Mahindra')"><i class="fas fa-university"></i> Kotak</div>
+              <div class="pg-bank-chip" onclick="selectBankChip(this, 'Punjab National Bank')"><i class="fas fa-university"></i> PNB</div>
+            </div>
+
+            <button type="button" class="cart-checkout-btn" style="border-radius:30px; font-size:1rem; padding:0.9rem; margin-top:2rem;" onclick="executePaymentCompletion('Net Banking')">
+              <i class="fas fa-university"></i> Pay via Net Banking
+            </button>
+          </div>
+
+          <!-- Cash on Delivery Tab -->
+          <div class="pg-tab-content" id="pg-content-COD" style="display:none; text-align:center; padding-top:1rem;">
+            <i class="fas fa-hand-holding-usd" style="font-size:3rem; color:#2e7d32; margin-bottom:1rem;"></i>
+            <h4 style="font-size:1.1rem; color:var(--primary); margin-bottom:0.5rem;">Cash / UPI on Delivery</h4>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1.5rem;">Pay using cash or scan delivery partner's QR code upon delivery.</p>
+            <div style="max-width:280px; margin:0 auto 1.5rem auto;">
+              <input type="text" id="cod-otp-input" placeholder="Enter 4-Digit Mobile OTP" style="width:100%; padding:0.75rem; text-align:center; font-weight:700; letter-spacing:3px; border:1px solid var(--border-light); border-radius:10px; font-size:1rem;">
+            </div>
+            <button type="button" class="cart-checkout-btn" style="border-radius:30px; font-size:1rem; padding:0.9rem; max-width:350px; margin:0 auto;" onclick="executePaymentCompletion('Cash on Delivery')">
+              <i class="fas fa-check-circle"></i> Confirm COD Order
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Order Success Receipt Modal -->
+  <div class="success-modal-overlay" id="success-modal-overlay">
+    <div class="success-modal">
+      <div class="success-icon-box">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <h2>Order Placed Successfully!</h2>
+      <p style="color:var(--text-muted); margin-bottom:1rem;">Thank you for shopping with Drape &amp; Dazzle Fashion House!</p>
+      
+      <div class="order-receipt-card">
+        <div class="receipt-row">
+          <span>Order ID:</span>
+          <strong id="receipt-order-id">#DU-84920</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Delivery Expected:</span>
+          <strong style="color:#2e7d32;">Within 2-3 Business Days</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Payment Status:</span>
+          <strong id="receipt-payment-status">Confirmed (UPI)</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Amount Paid:</span>
+          <strong id="receipt-amount">₹0</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Deliver To:</span>
+          <strong id="receipt-address">Customer Address</strong>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:0.8rem; margin-top:1.5rem;">
+        <button class="cta-secondary" style="flex:1; border-radius:30px;" onclick="toggleOrdersModal(true); closeSuccessModal();"><i class="fas fa-box"></i> Track Order</button>
+        <button class="cta-primary" style="flex:1; border-radius:30px;" onclick="closeSuccessModal()">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Orders & Real-Time Tracking Modal Overlay -->
+  <div class="orders-modal-overlay" id="orders-modal-overlay" onclick="handleOverlayClick(event, 'orders-modal-overlay')" style="position:fixed; inset:0; background:rgba(0,0,0,0.7); backdrop-filter:blur(6px); z-index:999; display:none; align-items:center; justify-content:center;">
+    <div class="orders-modal" style="background:var(--white); width:92%; max-width:720px; max-height:85vh; border-radius:20px; padding:2rem; overflow-y:auto; position:relative; box-shadow:0 20px 50px rgba(0,0,0,0.3);">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; border-bottom:1px solid var(--border-light); padding-bottom:1rem;">
+        <h3 style="font-family:var(--font-serif); font-size:1.6rem; color:var(--primary); margin:0;"><i class="fas fa-box" style="color:var(--maroon); margin-right:0.5rem;"></i> My Orders &amp; Live Tracking</h3>
+        <button class="close-drawer-btn" onclick="toggleOrdersModal(false)"><i class="fas fa-times"></i></button>
+      </div>
+      <div id="orders-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Processing Payment Overlay -->
+  <div class="processing-overlay" id="processing-overlay">
+    <div class="processing-card">
+      <div class="spinner-circle"></div>
+      <h3 style="font-family:var(--font-serif); font-size:1.4rem; color:var(--primary); margin-bottom:0.5rem;"><i class="fas fa-lock" style="color:var(--maroon);"></i> Securing Payment...</h3>
+      <p id="spinner-status-msg" style="font-size:0.88rem; color:var(--text-muted);">Encrypting 256-Bit Payment Credentials...</p>
+    </div>
+  </div>
+
+  <!-- Interactive Size Guide Modal -->
+  <div class="sizeguide-modal-overlay" id="sizeguide-modal-overlay" onclick="handleOverlayClick(event, 'sizeguide-modal-overlay')">
+    <div class="sizeguide-modal">
+      <div class="sizeguide-header">
+        <h3><i class="fas fa-ruler-combined" style="color: var(--accent); margin-right: 0.5rem;"></i> Size & Measurements Guide</h3>
+        <button class="close-drawer-btn" onclick="toggleSizeGuideModal(false)"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="sizeguide-body">
+        <h4 style="color:var(--primary); font-size:1.1rem; margin-bottom:1rem;"><i class="fas fa-tshirt" style="color:var(--maroon);"></i> Apparel Size Chart</h4>
+        <table class="size-table">
+          <thead>
+            <tr>
+              <th>Size</th>
+              <th>Bust (in / cm)</th>
+              <th>Waist (in / cm)</th>
+              <th>Hips (in / cm)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>S</strong></td>
+              <td>34" (86 cm)</td>
+              <td>28" (71 cm)</td>
+              <td>37" (94 cm)</td>
+            </tr>
+            <tr>
+              <td><strong>M</strong></td>
+              <td>36" (91 cm)</td>
+              <td>30" (76 cm)</td>
+              <td>39" (99 cm)</td>
+            </tr>
+            <tr>
+              <td><strong>L</strong></td>
+              <td>38" (96 cm)</td>
+              <td>32" (81 cm)</td>
+              <td>41" (104 cm)</td>
+            </tr>
+            <tr>
+              <td><strong>XL</strong></td>
+              <td>40" (101 cm)</td>
+              <td>34" (86 cm)</td>
+              <td>43" (109 cm)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h4 style="color:var(--primary); font-size:1.1rem; margin-top:2rem; margin-bottom:1rem;"><i class="fas fa-shoe-prints" style="color:var(--maroon);"></i> Footwear Size Conversion</h4>
+        <table class="size-table">
+          <thead>
+            <tr>
+              <th>EU Size</th>
+              <th>UK / India</th>
+              <th>US Size</th>
+              <th>Foot Length</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>EU 36</strong></td>
+              <td>UK 3</td>
+              <td>US 5.5</td>
+              <td>23.0 cm</td>
+            </tr>
+            <tr>
+              <td><strong>EU 37</strong></td>
+              <td>UK 4</td>
+              <td>US 6.5</td>
+              <td>23.5 cm</td>
+            </tr>
+            <tr>
+              <td><strong>EU 38</strong></td>
+              <td>UK 5</td>
+              <td>US 7.5</td>
+              <td>24.0 cm</td>
+            </tr>
+            <tr>
+              <td><strong>EU 39</strong></td>
+              <td>UK 6</td>
+              <td>US 8.5</td>
+              <td>24.5 cm</td>
+            </tr>
+            <tr>
+              <td><strong>EU 40</strong></td>
+              <td>UK 7</td>
+              <td>US 9.5</td>
+              <td>25.0 cm</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="products-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

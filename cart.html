@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Shopping Bag — Drape &amp; Dazzle Luxury</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="images/drape_dazzle_images/logo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <div class="top-utility-bar">
+    <div class="utility-left">
+      <span><i class="fas fa-circle" style="color: #4caf50; font-size: 0.6rem; margin-right: 0.3rem;"></i> 24/7 Personal Stylists Online</span>
+      <span class="utility-divider">|</span>
+      <span><i class="fas fa-store" style="color:var(--accent);"></i> Flagship Boutiques</span>
+    </div>
+    <div class="utility-right">
+      <div class="currency-selector-box">
+        <i class="fas fa-globe"></i>
+        <select id="currency-select" onchange="changeCurrency(this.value)">
+          <option value="INR">₹ INR (India)</option>
+          <option value="USD">$ USD (US Dollar)</option>
+          <option value="EUR">€ EUR (Euro)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    ✨ Free Express Shipping on orders over ₹1,999 | Use Code: <strong>DAZZLE10</strong> for 10% Off ✨
+  </div>
+
+  <!-- Glassmorphic Header -->
+  <header>
+    <div class="header-left">
+      <a href="index.html" style="display:flex; align-items:center; gap:1.2rem; text-decoration:none; color:inherit;">
+        <img src="luxury_images/logo.png" alt="Drape &amp; Dazzle Luxury Logo" class="site-logo">
+        <div class="header-title-group">
+          <h1>Drape &amp; Dazzle</h1>
+        </div>
+      </a>
+    </div>
+
+    <!-- Live Search & Sort Controls -->
+    <div class="header-center">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="search-input" placeholder="Search dresses, bags, jewelry..." onkeyup="filterProducts()">
+      </div>
+
+      <div class="sort-box">
+        <i class="fas fa-sort-amount-down"></i>
+        <select id="sort-select" onchange="sortAllProducts()">
+          <option value="default">Sort By: Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="name-az">Name: A to Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="clothes.html">Clothes</a>
+        <a href="ethnic.html">Ethnic Wear</a>
+        <a href="handbags.html">Handbags</a>
+        <a href="beauty.html">Beauty</a>
+        <a href="shoes.html">Shoes</a>
+        <a href="accessories.html">Accessories</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- My Orders Action Button -->
+        <button class="header-action-btn" id="orders-btn" title="Track My Orders" onclick="toggleOrdersModal(true)">
+          <i class="fas fa-box" style="color: var(--maroon);"></i>
+          <span>My Orders</span>
+          <span class="badge" id="orders-badge">0</span>
+        </button>
+
+        <button class="header-action-btn" id="wishlist-btn" title="View Wishlist" onclick="toggleWishlistModal(true)">
+          <i class="fas fa-heart" style="color: #e63946;"></i>
+          <span>Wishlist</span>
+          <span class="badge" id="wishlist-badge">0</span>
+        </button>
+
+        <a href="cart.html" class="header-action-btn cart-pill active-nav-link" style="text-decoration:none;" id="cart-btn" title="View Shopping Cart">
+          <i class="fas fa-shopping-bag" style="color: var(--accent);"></i>
+          <span>View Cart</span>
+          <span class="badge" id="cart-badge">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Category Hero Section -->
+  <section class="category-hero">
+    <div class="category-hero-content">
+      <div class="category-breadcrumb">
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <i class="fas fa-chevron-right" style="font-size:0.7rem;"></i>
+        <span style="color:var(--white);">Your Shopping Cart</span>
+      </div>
+
+      <div class="category-title-wrapper">
+        <div>
+          <h2 class="category-main-title">Shopping Cart & Order Summary</h2>
+          <p class="category-subtitle">Review your selected items, apply promo codes, and enjoy free express delivery.</p>
+        </div>
+        <div class="category-count-badge" id="cart-page-count-badge">
+          <i class="fas fa-shopping-bag"></i> <span id="cart-items-count-text">0 Items</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Cart Page Content -->
+  <main class="cart-page-container">
+    
+    <!-- Free Shipping Goal Progress Bar -->
+    <div class="free-shipping-bar-box" id="free-shipping-box">
+      <div class="free-shipping-text" id="free-shipping-msg">
+        <i class="fas fa-truck-fast" style="color:var(--maroon);"></i> 
+        <span>Add ₹1,999 to unlock <strong>FREE Express Shipping</strong>!</span>
+      </div>
+      <div class="shipping-progress-bg">
+        <div class="shipping-progress-fill" id="shipping-progress-fill" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <div class="cart-page-layout">
+      
+      <!-- Left Column: Cart Items List -->
+      <section class="cart-items-card">
+        <div class="cart-card-header">
+          <h2><i class="fas fa-list-ul" style="color:var(--maroon); margin-right:0.5rem;"></i> Selected Items</h2>
+          <button style="background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:0.88rem;" onclick="clearFullCart()"><i class="fas fa-trash-alt"></i> Clear Cart</button>
+        </div>
+
+        <div id="cart-page-items-list">
+          <!-- Dynamically Rendered by script.js -->
+        </div>
+      </section>
+
+      <!-- Right Column: Order Summary & Checkout -->
+      <aside class="cart-summary-sidebar">
+        <h3 class="cart-summary-title"><i class="fas fa-receipt" style="color:var(--accent); margin-right:0.5rem;"></i> Order Summary</h3>
+        
+        <div class="cart-summary-row">
+          <span>Items Subtotal</span>
+          <span id="cp-subtotal-val">₹0</span>
+        </div>
+
+        <div class="cart-summary-row">
+          <span>Shipping Fee</span>
+          <span id="cp-shipping-val" style="color:#2e7d32; font-weight:700;">FREE</span>
+        </div>
+
+        <div class="cart-summary-row" id="cp-discount-row" style="display:none; color:var(--maroon);">
+          <span>Promo Discount (10%)</span>
+          <span id="cp-discount-val">-₹0</span>
+        </div>
+
+        <div class="cart-summary-row total">
+          <span>Estimated Total</span>
+          <span id="cp-total-val" style="color:var(--maroon);">₹0</span>
+        </div>
+
+        <div class="cart-promo-box">
+          <input type="text" id="cart-page-promo-input" placeholder="Promo Code (DAZZLE10)">
+          <button onclick="applyCartPagePromo()">Apply</button>
+        </div>
+
+        <button class="cart-checkout-btn" onclick="triggerCheckout()">
+          Proceed to Checkout <i class="fas fa-lock"></i>
+        </button>
+
+        <div class="cart-trust-icons">
+          <div class="cart-trust-item">
+            <i class="fas fa-shield-alt"></i>
+            <span>Secure 256-Bit</span>
+          </div>
+          <div class="cart-trust-item">
+            <i class="fas fa-rotate-left"></i>
+            <span>7-Day Return</span>
+          </div>
+          <div class="cart-trust-item">
+            <i class="fas fa-headset"></i>
+            <span>24/7 Support</span>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- Recommended Items Carousel/Grid -->
+    <section style="margin-top: 4rem;">
+      <div style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: flex-end;">
+        <div>
+          <span style="color: var(--accent); font-weight: 700; text-transform: uppercase; font-size: 0.82rem; letter-spacing: 1px;">Recommended For You</span>
+          <h3 style="font-family: var(--font-serif); font-size: 2rem; color: var(--primary);">Complete Your Look</h3>
+        </div>
+        <a href="clothes.html" style="color: var(--maroon); font-weight: 700; text-decoration: none; font-size: 0.9rem;">View All Catalog →</a>
+      </div>
+
+      <div class="category-grid-container" id="cart-recommended-grid">
+        <!-- Dynamically filled with top recommended items -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Shared Modals -->
+  <!-- Cart Drawer Overlay -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay" onclick="handleOverlayClick(event, 'cart-drawer-overlay')">
+    <div class="cart-drawer">
+      <div class="cart-drawer-header">
+        <h3><i class="fas fa-shopping-bag" style="color: var(--accent); margin-right: 0.5rem;"></i> Your Shopping Bag</h3>
+        <button class="close-drawer-btn" onclick="toggleCartDrawer(false)"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="cart-drawer-body" id="cart-drawer-body"></div>
+      <div class="cart-drawer-footer">
+        <div class="promo-box">
+          <input type="text" id="promo-input" placeholder="Promo Code (e.g. DAZZLE10)">
+          <button onclick="applyPromoCode()">Apply</button>
+        </div>
+        <div class="cart-subtotal-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal-price" style="color: var(--maroon);">₹0</span>
+        </div>
+        <button class="checkout-btn" onclick="triggerCheckout()">Proceed to Checkout <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div class="wishlist-modal-overlay" id="wishlist-modal-overlay" onclick="handleOverlayClick(event, 'wishlist-modal-overlay')">
+    <div class="wishlist-modal">
+      <div class="wishlist-header">
+        <h3><i class="fas fa-heart" style="color: #e63946; margin-right: 0.5rem;"></i> Saved Wishlist Items</h3>
+        <button class="close-drawer-btn" onclick="toggleWishlistModal(false)"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="wishlist-body" id="wishlist-body"></div>
+    </div>
+  </div>
+
+  <!-- Quick View Modal -->
+  <div class="quickview-modal-overlay" id="quickview-modal-overlay" onclick="handleOverlayClick(event, 'quickview-modal-overlay')">
+    <div class="quickview-modal">
+      <button class="quickview-close-btn" onclick="closeQuickView()"><i class="fas fa-times"></i></button>
+      <div class="quickview-img-side">
+        <img id="qv-img" src="" alt="Product Image">
+      </div>
+      <div class="quickview-details-side">
+        <span class="badge" style="background:var(--accent); color:#000; font-weight:700; margin-bottom:0.5rem; display:inline-block;">Luxury Choice</span>
+        <h2 id="qv-title" style="font-family:var(--font-serif); font-size:1.8rem; margin-bottom:0.4rem;">Product Name</h2>
+        <div id="qv-price" style="font-size:1.4rem; font-weight:700; color:var(--maroon); margin-bottom:1rem;">₹0</div>
+        <p id="qv-desc" style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1.5rem; line-height:1.6;">Product Description</p>
+        <button id="qv-add-btn" class="cta-primary" style="width:100%; border-radius:14px;"><i class="fas fa-shopping-bag"></i> Add To Shopping Bag</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="checkout-modal-overlay" id="checkout-modal-overlay" onclick="handleOverlayClick(event, 'checkout-modal-overlay')">
+    <div class="checkout-modal">
+      <div class="checkout-header">
+        <h3><i class="fas fa-lock" style="color:var(--accent); margin-right:0.5rem;"></i> Shipping &amp; Delivery Details</h3>
+        <button class="close-drawer-btn" onclick="toggleCheckoutModal(false)"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="checkout-body">
+        <form onsubmit="proceedToPaymentGateway(event)">
+          <div class="checkout-grid" style="grid-template-columns: 1fr;">
+            <div>
+              <h4 class="checkout-section-title"><i class="fas fa-user-shield"></i> Delivery Details</h4>
+              <div class="form-group"><label>Full Name</label><input type="text" id="cust-name" placeholder="Komal Anand" required></div>
+              <div class="form-group"><label>Shipping Address</label><input type="text" id="cust-address" placeholder="House / Flat No., Street" required></div>
+              <div class="form-row">
+                <div class="form-group"><label>City</label><input type="text" id="cust-city" placeholder="New Delhi" required></div>
+                <div class="form-group"><label>PIN Code</label><input type="text" id="cust-pin" placeholder="110001" required></div>
+              </div>
+
+              <div class="checkout-summary-box" style="margin-top:1.2rem;">
+                <div class="summary-line"><span>Items Total</span><span id="co-subtotal">₹0</span></div>
+                <div class="summary-line"><span>Shipping Fee</span><span style="color:#2e7d32; font-weight:700;">FREE</span></div>
+                <div class="summary-line" id="co-discount-row" style="display:none; color:var(--maroon);"><span>Promo Discount</span><span id="co-discount-val">-₹0</span></div>
+                <div class="summary-line total-line"><span>Total Amount</span><span id="co-total">₹0</span></div>
+              </div>
+              <button type="submit" class="checkout-btn" style="margin-top:1.2rem;">Proceed to Payment Gateway <i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Payment Gateway Modal (Scanner & Card Payment) -->
+  <div class="checkout-modal-overlay" id="payment-gateway-modal-overlay" style="position:fixed; inset:0; background:rgba(0,0,0,0.85); backdrop-filter:blur(8px); z-index:1000; display:none; align-items:center; justify-content:center;">
+    <div style="background:var(--white); width:95%; max-width:850px; border-radius:24px; padding:2rem; position:relative; box-shadow:0 25px 60px rgba(0,0,0,0.4); overflow:hidden;">
+      
+      <!-- Gateway Header -->
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-light); padding-bottom:1.2rem; margin-bottom:1.5rem;">
+        <div>
+          <span style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:1px; color:var(--accent);">256-Bit Encrypted Payment</span>
+          <h3 style="font-family:var(--font-serif); font-size:1.6rem; color:var(--primary); margin:0.2rem 0 0 0;"><i class="fas fa-shield-alt" style="color:var(--maroon); margin-right:0.5rem;"></i> Drape &amp; Dazzle Checkout</h3>
+        </div>
+        <div style="text-align:right;">
+          <span style="font-size:0.8rem; color:var(--text-muted);">Amount Payable</span>
+          <div style="font-size:1.5rem; font-weight:800; color:var(--maroon);" id="pg-payable-amount">₹0</div>
+          <span style="font-size:0.75rem; color:#2e7d32; font-weight:700;"><i class="far fa-clock"></i> Pay within <span id="pg-timer">04:59</span></span>
+        </div>
+      </div>
+
+      <!-- Gateway Body Grid -->
+      <div style="display:flex; gap:1.5rem; min-height:360px;">
+        <!-- Left Sidebar Tabs -->
+        <div class="pg-tabs-sidebar">
+          <button type="button" class="pg-tab-btn active" id="pg-tab-UPI" onclick="switchPGTab('UPI')">
+            <i class="fab fa-google-pay" style="color:#4285F4; font-size:1.3rem;"></i>
+            <div>
+              <div style="font-weight:700;">UPI / QR Scanner</div>
+              <div style="font-size:0.72rem; color:var(--text-muted);">Scan &amp; Pay instantly</div>
+            </div>
+          </button>
+
+          <button type="button" class="pg-tab-btn" id="pg-tab-Card" onclick="switchPGTab('Card')">
+            <i class="far fa-credit-card" style="color:var(--maroon); font-size:1.1rem;"></i>
+            <div>
+              <div style="font-weight:700;">Credit / Debit Card</div>
+              <div style="font-size:0.72rem; color:var(--text-muted);">Visa, Mastercard, Amex</div>
+            </div>
+          </button>
+
+          <button type="button" class="pg-tab-btn" id="pg-tab-NetBanking" onclick="switchPGTab('NetBanking')">
+            <i class="fas fa-university" style="color:#c5a059; font-size:1.1rem;"></i>
+            <div>
+              <div style="font-weight:700;">Net Banking</div>
+              <div style="font-size:0.72rem; color:var(--text-muted);">All major Indian banks</div>
+            </div>
+          </button>
+
+          <button type="button" class="pg-tab-btn" id="pg-tab-COD" onclick="switchPGTab('COD')">
+            <i class="fas fa-hand-holding-usd" style="color:#2e7d32; font-size:1.1rem;"></i>
+            <div>
+              <div style="font-weight:700;">Cash on Delivery</div>
+              <div style="font-size:0.72rem; color:var(--text-muted);">Pay upon package arrival</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Right Content Panels -->
+        <div style="flex:1;">
+          
+          <!-- UPI & Live QR Scanner Tab -->
+          <div class="pg-tab-content" id="pg-content-UPI" style="display:block;">
+            <div style="text-align:center;">
+              <span class="badge" style="background:#e8f5e9; color:#2e7d32; padding:0.4rem 0.8rem; font-size:0.78rem; margin-bottom:0.5rem; display:inline-block;"><i class="fas fa-camera"></i> Verified UPI ID: 8080510819@superyes</span>
+              <p style="font-size:0.88rem; color:var(--primary); font-weight:600; margin-bottom:0.5rem;">Scan with GPay, PhonePe, Paytm or BHIM app to pay</p>
+              
+              <!-- Animated Beam QR Scanner Wrapper -->
+              <div class="qr-scanner-wrapper">
+                <div class="qr-scan-beam"></div>
+                <img src="images/my_upi_qr.png" alt="UPI QR Scanner Code 8080510819@superyes">
+              </div>
+
+              <div style="display:flex; justify-content:center; gap:0.8rem; margin-bottom:1rem; font-size:1.3rem;">
+                <i class="fab fa-google-pay" style="color:#4285F4;" title="GPay"></i>
+                <i class="fas fa-mobile-alt" style="color:#5f259f;" title="PhonePe"></i>
+                <i class="fas fa-wallet" style="color:#00baf2;" title="Paytm"></i>
+                <i class="fas fa-university" style="color:#f26522;" title="BHIM UPI"></i>
+              </div>
+
+              <div style="max-width:380px; margin:0 auto; display:flex; gap:0.5rem; margin-bottom:1.2rem;">
+                <input type="text" id="pg-vpa-handle" value="8080510819@superyes" placeholder="Enter VPA (e.g. 8080510819@superyes)" style="flex:1; padding:0.6rem 0.8rem; border:1px solid var(--border-light); border-radius:10px; font-size:0.88rem; font-weight:600;">
+                <button type="button" class="cta-secondary" style="padding:0.6rem 1rem; border-radius:10px; font-size:0.82rem;" onclick="showToast('Payment link requested for 8080510819@superyes!', 'fa-mobile-alt')">Send Link</button>
+              </div>
+
+              <button type="button" class="cart-checkout-btn" style="border-radius:30px; font-size:1rem; padding:0.9rem;" onclick="executePaymentCompletion('UPI QR Scanner')">
+                <i class="fas fa-qrcode"></i> I Have Scanned &amp; Paid <span id="pg-btn-amt-upi">₹0</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Credit/Debit Card Tab -->
+          <div class="pg-tab-content" id="pg-content-Card" style="display:none;">
+            <div class="card-widget-wrapper" style="margin-top:0;">
+              <div class="credit-card-3d" id="credit-card-3d">
+                <div class="card-face front">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div class="card-chip"></div>
+                    <div class="card-logo-brand" id="card-brand-display">LUXURY CARD</div>
+                  </div>
+                  <div class="card-number-display" id="card-num-display">•••• •••• •••• ••••</div>
+                  <div class="card-holder-exp">
+                    <div>
+                      <div class="card-label">Card Holder</div>
+                      <div class="card-val" id="card-name-display">YOUR NAME</div>
+                    </div>
+                    <div style="text-align:right;">
+                      <div class="card-label">Expires</div>
+                      <div class="card-val" id="card-exp-display">MM/YY</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-face back">
+                  <div class="magnetic-strip"></div>
+                  <div style="padding:0 1.5rem; margin-top:0.5rem;">
+                    <div class="card-label" style="color:#fff;">CVV Security Code</div>
+                    <div class="signature-cvv-strip" id="card-cvv-display">•••</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:0.6rem; max-width:400px; margin:0 auto 1.2rem auto;">
+              <input type="text" id="card-num-input" placeholder="Card Number (4532 XXXX XXXX 8920)" maxlength="19" oninput="updateCardPreview()" style="padding:0.65rem 0.8rem; border:1px solid var(--border-light); border-radius:8px; font-size:0.85rem;">
+              <input type="text" id="card-name-input" placeholder="Cardholder Name" oninput="updateCardPreview()" style="padding:0.65rem 0.8rem; border:1px solid var(--border-light); border-radius:8px; font-size:0.85rem;">
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem;">
+                <input type="text" id="card-exp-input" placeholder="MM / YY" maxlength="5" oninput="updateCardPreview()" style="padding:0.65rem 0.8rem; border:1px solid var(--border-light); border-radius:8px; font-size:0.85rem;">
+                <input type="password" id="card-cvv-input" placeholder="CVV" maxlength="4" onfocus="flipCard(true)" onblur="flipCard(false)" oninput="updateCardPreview()" style="padding:0.65rem 0.8rem; border:1px solid var(--border-light); border-radius:8px; font-size:0.85rem;">
+              </div>
+            </div>
+
+            <button type="button" class="cart-checkout-btn" style="border-radius:30px; font-size:1rem; padding:0.9rem; max-width:400px; margin:0 auto;" onclick="executePaymentCompletion('Credit / Debit Card')">
+              <i class="fas fa-lock"></i> Authorize &amp; Pay <span id="pg-btn-amt-card">₹0</span>
+            </button>
+          </div>
+
+          <!-- Net Banking Tab -->
+          <div class="pg-tab-content" id="pg-content-NetBanking" style="display:none;">
+            <p style="font-size:0.9rem; font-weight:700; color:var(--primary); margin-bottom:0.5rem;">Select Your Bank:</p>
+            <div class="pg-bank-grid">
+              <div class="pg-bank-chip selected" onclick="selectBankChip(this, 'HDFC Bank')"><i class="fas fa-university"></i> HDFC Bank</div>
+              <div class="pg-bank-chip" onclick="selectBankChip(this, 'ICICI Bank')"><i class="fas fa-university"></i> ICICI Bank</div>
+              <div class="pg-bank-chip" onclick="selectBankChip(this, 'State Bank of India')"><i class="fas fa-university"></i> SBI</div>
+              <div class="pg-bank-chip" onclick="selectBankChip(this, 'Axis Bank')"><i class="fas fa-university"></i> Axis Bank</div>
+              <div class="pg-bank-chip" onclick="selectBankChip(this, 'Kotak Mahindra')"><i class="fas fa-university"></i> Kotak</div>
+              <div class="pg-bank-chip" onclick="selectBankChip(this, 'Punjab National Bank')"><i class="fas fa-university"></i> PNB</div>
+            </div>
+
+            <button type="button" class="cart-checkout-btn" style="border-radius:30px; font-size:1rem; padding:0.9rem; margin-top:2rem;" onclick="executePaymentCompletion('Net Banking')">
+              <i class="fas fa-university"></i> Pay via Net Banking
+            </button>
+          </div>
+
+          <!-- Cash on Delivery Tab -->
+          <div class="pg-tab-content" id="pg-content-COD" style="display:none; text-align:center; padding-top:1rem;">
+            <i class="fas fa-hand-holding-usd" style="font-size:3rem; color:#2e7d32; margin-bottom:1rem;"></i>
+            <h4 style="font-size:1.1rem; color:var(--primary); margin-bottom:0.5rem;">Cash / UPI on Delivery</h4>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1.5rem;">Pay using cash or scan delivery partner's QR code upon delivery.</p>
+            <div style="max-width:280px; margin:0 auto 1.5rem auto;">
+              <input type="text" id="cod-otp-input" placeholder="Enter 4-Digit Mobile OTP" style="width:100%; padding:0.75rem; text-align:center; font-weight:700; letter-spacing:3px; border:1px solid var(--border-light); border-radius:10px; font-size:1rem;">
+            </div>
+            <button type="button" class="cart-checkout-btn" style="border-radius:30px; font-size:1rem; padding:0.9rem; max-width:350px; margin:0 auto;" onclick="executePaymentCompletion('Cash on Delivery')">
+              <i class="fas fa-check-circle"></i> Confirm COD Order
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Order Success Receipt Modal -->
+  <div class="success-modal-overlay" id="success-modal-overlay">
+    <div class="success-modal">
+      <div class="success-icon-box"><i class="fas fa-check-circle"></i></div>
+      <h2>Order Placed Successfully!</h2>
+      <p style="color:var(--text-muted); margin-bottom:1rem;">Thank you for shopping with Drape &amp; Dazzle Fashion House!</p>
+      <div class="order-receipt-card">
+        <div class="receipt-row"><span>Order ID:</span><strong id="receipt-order-id">#DU-84920</strong></div>
+        <div class="receipt-row"><span>Delivery Expected:</span><strong style="color:#2e7d32;">Within 2-3 Business Days</strong></div>
+        <div class="receipt-row"><span>Payment Status:</span><strong id="receipt-payment-status">Confirmed (UPI)</strong></div>
+        <div class="receipt-row"><span>Amount Paid:</span><strong id="receipt-amount">₹0</strong></div>
+        <div class="receipt-row"><span>Deliver To:</span><strong id="receipt-address">Customer Address</strong></div>
+      </div>
+      <div style="display:flex; gap:0.8rem; margin-top:1.5rem;">
+        <button class="cta-secondary" style="flex:1; border-radius:30px;" onclick="toggleOrdersModal(true); closeSuccessModal();"><i class="fas fa-box"></i> Track Order</button>
+        <button class="cta-primary" style="flex:1; border-radius:30px;" onclick="closeSuccessModal()">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Orders & Real-Time Tracking Modal Overlay -->
+  <div class="orders-modal-overlay" id="orders-modal-overlay" onclick="handleOverlayClick(event, 'orders-modal-overlay')" style="position:fixed; inset:0; background:rgba(0,0,0,0.7); backdrop-filter:blur(6px); z-index:999; display:none; align-items:center; justify-content:center;">
+    <div class="orders-modal" style="background:var(--white); width:92%; max-width:720px; max-height:85vh; border-radius:20px; padding:2rem; overflow-y:auto; position:relative; box-shadow:0 20px 50px rgba(0,0,0,0.3);">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; border-bottom:1px solid var(--border-light); padding-bottom:1rem;">
+        <h3 style="font-family:var(--font-serif); font-size:1.6rem; color:var(--primary); margin:0;"><i class="fas fa-box" style="color:var(--maroon); margin-right:0.5rem;"></i> My Orders &amp; Live Tracking</h3>
+        <button class="close-drawer-btn" onclick="toggleOrdersModal(false)"><i class="fas fa-times"></i></button>
+      </div>
+      <div id="orders-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Processing Payment Overlay -->
+  <div class="processing-overlay" id="processing-overlay">
+    <div class="processing-card">
+      <div class="spinner-circle"></div>
+      <h3 style="font-family:var(--font-serif); font-size:1.4rem; color:var(--primary); margin-bottom:0.5rem;"><i class="fas fa-lock" style="color:var(--maroon);"></i> Securing Payment...</h3>
+      <p id="spinner-status-msg" style="font-size:0.88rem; color:var(--text-muted);">Encrypting 256-Bit Payment Credentials...</p>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="products-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
